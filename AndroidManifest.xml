@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="wza.Cover.flow"
+    android:versionCode="476"
+    android:versionName="4.4.36">
+
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 自动发现局域网服务器需要读取当前网络/子网 -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="36" />
+
+    <application
+        android:allowBackup="true"
+        android:usesCleartextTraffic="true"
+        android:appCategory="audio"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 单独的媒体类启动类别：系统据此把应用归入「音乐」 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.APP_MUSIC" />
+            </intent-filter>
+            <!-- 用其他应用打开音频文件时，出现在候选列表里 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <!-- 语音助手「播放某首歌」 -->
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:theme="@style/SettingsTheme" />
+        <activity
+            android:name=".CardSettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:theme="@style/SettingsThemeTranslucent" />
+
+        <!-- 「扫描的文件夹」二级界面：列表拥有确定高度，自身即可滚动 -->
+        <activity
+            android:name=".FolderPickerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/settings_folders_title"
+            android:theme="@style/SettingsTheme" />
+        <activity
+            android:name=".FolderSongsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/folder_songs_title"
+            android:theme="@style/SettingsTheme" />
+        <!-- 「搜索歌曲」二级界面：普通模式下长按歌词打开，点击结果定位到该曲目 -->
+        <activity
+            android:name=".SearchActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/search_title"
+            android:theme="@style/SettingsTheme" />
+        <!-- 「歌词」二级界面：文字大小 / 延迟校准 / 单行歌词显示原文还是译文 -->
+        <activity
+            android:name=".LyricsSettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/lyrics_settings_title"
+            android:theme="@style/SettingsTheme" />
+        <!-- 「备份／恢复」二级界面：把设置导出为一个文件，换新手机后用它恢复 -->
+        <activity
+            android:name=".BackupActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/backup_title"
+            android:theme="@style/SettingsTheme" />
+        <!-- 自建服务器账号（旧手机 KSWeb）：注册/登录、上传备份、从服务器恢复 -->
+        <activity
+            android:name=".AccountActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/account_title"
+            android:theme="@style/SettingsTheme" />
+        <activity
+            android:name=".NetDiskActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/netdisk_title"
+            android:theme="@style/SettingsTheme" />
+        <receiver
+            android:name=".AutoBackupReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="wza.Cover.flow.AUTO_BACKUP_RUN" />
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name=".UpdateFileProvider"
+            android:authorities="wza.Cover.flow.update"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <!-- 「关于」二级界面：显示版本号、开发者邮箱与反馈入口 -->
+        <activity
+            android:name=".AboutActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/settings_about_title"
+            android:theme="@style/SettingsTheme" />
+        <!-- 「在线搜索（LX 音源）」二级界面：选择本地音源脚本后搜索在线歌曲并加入播放列表 -->
+        <activity
+            android:name=".LxSearchActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/lx_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".LxSourceSettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/lx_sources_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".LxSourceDetectActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/lx_detect_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".LxRoutingActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/lx_routing_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".AlbumCoverManagerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/album_cover_manager_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".SongFilterActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/settings_song_filter_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".GameActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/game_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".GuessSongActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/game_guess_song"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".LyricsChainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/game_lyrics_chain"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".AlbumBattleActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/game_album_battle"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".MvSettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/mv_settings_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".MvPlayerActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/mv_settings_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".AiSettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/ai_settings_title"
+            android:theme="@style/SettingsTheme" />
+
+        <activity
+            android:name=".AlbumSongsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/album_songs_title"
+            android:theme="@style/SettingsTheme" />
+        <!-- 「导入 LX 歌单（.lxmc）」二级界面：导入后歌单里的歌曲与本地歌曲一同显示在封面流中 -->
+        <activity
+            android:name=".LxPlaylistActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/lx_playlist_title"
+            android:theme="@style/SettingsTheme" />
+
+        <!-- 单个 LX 歌单的歌曲列表：长按多选，批量删除/下载 -->
+        <activity
+            android:name=".LxPlaylistSongsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/lx_songs_title"
+            android:theme="@style/SettingsTheme" />
+
+        <!-- 持有 MediaSession 与播放通知的前台服务：系统据此把应用识别为音乐播放器 -->
+        <service
+            android:name=".PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+    <meta-data android:name="xposedmodule" android:value="true" />
+<meta-data android:name="xposeddescription" android:value="我是Xposed模块简介" />
+<meta-data android:name="xposedminversion" android:value="54" />
+<meta-data android:name="xposedscope" android:resource="@array/xposedscope" />
+    </application>
+</manifest>

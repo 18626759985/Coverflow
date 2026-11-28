@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MD3 深色表面与强调色（跟随系统深色模式） -->
+    <color name="md3_background">#FF131218</color>
+    <color name="md3_surface">#FF1D1B20</color>
+    <color name="md3_surface_high">#FF2B2930</color>
+    <color name="md3_surface_highest">#FF36343B</color>
+    <color name="md3_primary">#FFD0BCFF</color>
+    <color name="md3_on_primary">#FF381E72</color>
+    <color name="md3_primary_container">#FF4F378B</color>
+    <color name="md3_on_primary_container">#FFEADDFF</color>
+    <color name="md3_outline">#FF49454F</color>
+    <color name="md3_outline_variant">#FF5B5563</color>
+    <color name="md3_text_primary">#FFE6E0E9</color>
+    <color name="md3_text_secondary">#FFCAC4D0</color>
+    <color name="md3_ripple">#33D0BCFF</color>
+    <color name="md3_dialog_scrim">#99000000</color>
+
+    <!-- 液态玻璃：深色模式 -->
+    <color name="md3_glass_window">#D90A0A10</color>
+    <color name="md3_glass_surface">#990F0E14</color>
+    <color name="md3_glass_surface_high">#CC1D1A24</color>
+    <color name="md3_glass_stroke">#55FFFFFF</color>
+</resources>

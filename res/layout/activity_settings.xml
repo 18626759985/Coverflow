@@ -1,0 +1,1751 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:paddingLeft="16dp"
+    android:paddingTop="14dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_title"
+                android:textColor="@color/md3_text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/settings_subtitle"
+                android:textColor="@color/md3_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_settings_search"
+            style="@style/Md3FilledButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_search" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/settings_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_md3_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+    <!-- 顶部四宫格：音源设置 / 在线搜索 / LX歌单 / 在线MV -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_lx_source_settings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_lx_sources_open" />
+
+        <Button
+            android:id="@+id/btn_lx_search_settings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/settings_lx_open" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_lx_playlist_settings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_lx_playlist_open" />
+
+        <Button
+            android:id="@+id/btn_mv_settings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/mv_settings_open" />
+    </LinearLayout>
+
+    <!-- 全局背景色：跟随系统 / 始终深色 / 始终浅色 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/settings_global_background_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_global_background"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_global_follow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_global_background_follow"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_global_dark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_global_background_dark"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_global_light"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_global_background_light"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <!-- 设计风格：MD3 / 液态玻璃 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_design_style_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_design_style"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_design_md3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_design_style_md3"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_design_glass"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_design_style_glass"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_design_style_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 主题色：自定义 HEX / 跟随壁纸 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_theme_color_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_theme_color"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_theme_custom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_theme_color_custom"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_theme_wallpaper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_theme_color_wallpaper"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_theme_color_label"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/et_theme_color"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_md3_field"
+            android:hint="@string/settings_theme_color_hint"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters"
+            android:maxLength="9"
+            android:singleLine="true"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 功能 1：清屏播放 -->
+    <Switch
+        android:id="@+id/switch_clean_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/settings_clean_mode"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/settings_clean_mode_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 2：横屏布局模式 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_landscape_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_landscape_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_land_split"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_landscape_split"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_land_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_landscape_overlay"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_landscape_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+    <!-- 功能 3：竖屏布局模式（标准 / 浮层） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_portrait_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_portrait_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_portrait_standard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_portrait_standard"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_portrait_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_portrait_overlay"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_portrait_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+    <!-- 功能 4：横屏分栏模式一次展示的封面数量 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_split_covers_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_split_covers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_split_covers_seven"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_split_covers_seven"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_split_covers_five"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_split_covers_five"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_split_covers_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- Cover Flow 卡片动画：当前效果 / iOS6 纵深递进 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_coverflow_style_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_coverflow_style"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_coverflow_style_current"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_coverflow_style_current"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_coverflow_style_ios6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_coverflow_style_ios6"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_coverflow_style_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- iOS6 卡片形状：默认圆角 / 方形直角 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_ios6_card_shape_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_ios6_card_shape"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_ios6_shape_default"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_ios6_card_shape_default"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_ios6_shape_square"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_ios6_card_shape_square"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_ios6_card_shape_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 5：封面间距 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_spacing_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <SeekBar
+            android:id="@+id/seek_spacing"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tv_spacing_value"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_spacing_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 6：播放顺序 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_play_order_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_play_order"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_order_default"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_play_order_default"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_order_shuffle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_play_order_shuffle"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_play_order_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 6.5：进度条模式 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_progress_style_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_progress_style"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_progress_dot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_progress_style_dot"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_progress_line"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_progress_style_line"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_progress_style_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 6.6：细线粗细（仅细线模式生效） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_line_thickness_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <SeekBar
+            android:id="@+id/seek_line_thickness"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tv_line_thickness_value"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_line_thickness_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_sleep_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <SeekBar
+            android:id="@+id/seek_sleep_timer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="720" />
+
+        <TextView
+            android:id="@+id/tv_sleep_value"
+            android:layout_width="88dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_sleep_custom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:minHeight="36dp"
+        android:text="@string/settings_sleep_custom" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_sleep_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 8：选择扫描的文件夹 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_folders_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <!-- 点击进入二级界面勾选，列表不再挤在主界面的 ScrollView 里 -->
+    <Button
+        android:id="@+id/btn_scan_folders"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/settings_folders_open" />
+ 
+    <TextView
+        android:id="@+id/folder_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+ 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_folders_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 9：屏幕方向（跟随系统 / 固定竖屏 / 固定横屏） -->
+    <TextView
+        android:id="@+id/tv_orientation_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_orientation_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_orientation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_orientation_system"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_orientation_system"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_orientation_portrait"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_orientation_portrait"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_orientation_landscape"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_orientation_landscape"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_orientation_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 10：简洁界面 -->
+    <Switch
+        android:id="@+id/switch_simple_ui"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_simple_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/settings_simple_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 11：隐藏状态栏 -->
+    <Switch
+        android:id="@+id/switch_hide_status_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_hide_status_bar_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/settings_hide_status_bar_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 12：歌词（点击进入二级界面：文字大小 / 延迟校准 / 单行显示原文或译文） -->
+    <TextView
+        android:id="@+id/tv_lyrics_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_lyrics_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btn_lyrics_settings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="start|center_vertical"
+        android:text="@string/settings_lyrics_open" />
+
+    <TextView
+        android:id="@+id/lyrics_summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_lyrics_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 13：屏幕切换动画（横屏与竖屏之间的过渡效果） -->
+    <TextView
+        android:id="@+id/tv_orientation_anim_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_orientation_anim_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_orientation_anim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_anim_roll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_orientation_anim_roll"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_anim_fade"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_orientation_anim_fade"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_orientation_anim_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 14：集成模式（只保留封面流，点封面翻转出控制面板、长按封面进设置） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_integrated_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <Switch
+        android:id="@+id/switch_integrated_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/settings_integrated_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_integrated_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <Switch
+        android:id="@+id/switch_integrated_slide_flip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/settings_integrated_slide_flip"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_integrated_slide_flip_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/settings_integrated_settings_anim_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <Spinner
+        android:id="@+id/spinner_integrated_settings_anim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/btn_album_cover_manager"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/album_cover_manager_title" />
+
+    <!-- 集成模式：翻转出来的播放控制面板用哪种背景 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_cover_back_bg_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_cover_back_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_cover_back_solid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_cover_back_bg_solid"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_cover_back_blur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_cover_back_bg_blur"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_cover_back_mirror"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_cover_back_bg_mirror"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_cover_back_bg_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 集成模式：翻转出来的播放控制面板用哪种布局（上下 / 左右分栏） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_back_layout_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_cover_back_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_back_layout_vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_back_layout_vertical"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_back_layout_horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_back_layout_horizontal"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_back_layout_split_minimal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_back_layout_split_minimal"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_back_layout_lyrics"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_back_layout_lyrics"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_back_layout_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 15：备份／恢复（把设置导出为一个文件，换新手机后恢复） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_backup_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btn_backup_settings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minWidth="0dp"
+        android:text="@string/settings_backup_open" />
+
+    <Button
+        android:id="@+id/btn_account_management"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minWidth="0dp"
+        android:text="@string/account_title" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_backup_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+    <!-- 功能 16：封面大小（自定义封面流里卡片的尺寸） -->
+    <TextView
+        android:id="@+id/tv_card_size_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_card_size_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <SeekBar
+            android:id="@+id/seek_card_size"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+        <TextView
+            android:id="@+id/tv_card_size_value"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_card_size_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 卡片透明度（0% 完全不透明，重叠处只显示最上层卡片） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_card_transparency_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <SeekBar
+            android:id="@+id/seek_card_transparency"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+        <TextView
+            android:id="@+id/tv_card_transparency_value"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_card_transparency_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 17：封面信息（是否在封面流每张封面上绘制歌曲名/作者/专辑名） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_cover_info_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <Switch
+        android:id="@+id/switch_cover_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/settings_cover_info_switch"
+        android:textColor="@color/md3_text_primary" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_cover_info_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_cover_info_off"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+    <!-- 功能 18：关于（开发者信息与反馈邮箱） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_about_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+    <Button
+        android:id="@+id/btn_about"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minWidth="0dp"
+        android:text="@string/settings_about_open" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_about_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <Switch
+        android:id="@+id/switch_auto_check_update"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/settings_auto_check_update"
+        android:textColor="@color/md3_text_primary" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_auto_check_update_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btn_netdisk_settings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minWidth="0dp"
+        android:text="@string/settings_netdisk_open" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_netdisk_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 歌曲平滑过渡：自然播完与下一首重叠淡入淡出 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_crossfade_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <Switch
+        android:id="@+id/switch_crossfade"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/settings_crossfade_enabled"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_crossfade_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_crossfade_seconds"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/et_crossfade_seconds"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_md3_field"
+            android:hint="@string/settings_crossfade_input_hint"
+            android:inputType="number"
+            android:maxLines="1"
+            android:padding="10dp"
+            android:textColor="@color/md3_text_primary"
+            android:textColorHint="@color/md3_text_secondary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/settings_crossfade_seconds_unit"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 音量平衡：开启后分析本地歌曲响度并统一整体音量 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_volume_balance_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <Switch
+        android:id="@+id/switch_volume_balance"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/settings_volume_balance_enabled"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_volume_balance_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_volume_balance_percent"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <SeekBar
+            android:id="@+id/seek_volume_balance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tv_volume_balance_value"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 功能 19：动画速率（全局缩放 App 内各种动画的快慢） -->
+    <TextView
+        android:id="@+id/tv_animation_speed_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_animation_speed_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <SeekBar
+            android:id="@+id/seek_animation_speed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+        <TextView
+            android:id="@+id/tv_animation_speed_value"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_animation_speed_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 振动反馈：总开关 + 强度 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_vibration_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <Switch
+        android:id="@+id/switch_vibration_feedback"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/settings_vibration_enabled"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_vibration_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_vibration_strength"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <SeekBar
+            android:id="@+id/seek_vibration_strength"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tv_vibration_strength_value"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 功能 21：AI 设置 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/ai_settings_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <Button
+        android:id="@+id/btn_ai_settings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minWidth="0dp"
+        android:text="@string/ai_settings_open" />
+
+    <!-- 功能 20：歌曲筛选（二级菜单） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/settings_song_filter_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btn_song_filter_settings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minWidth="0dp"
+        android:text="@string/settings_song_filter_open" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_song_filter_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 23：渲染模式（即时渲染 / 播放时渲染） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:text="@string/settings_render_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <RadioGroup
+        android:id="@+id/group_render_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_render_immediate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_render_immediate"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+        <RadioButton
+            android:id="@+id/radio_render_on_play"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_render_on_play"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_render_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+    <!-- 封面获取模式（默认 / 全部必应） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:text="@string/settings_cover_fetch_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+    <RadioGroup
+        android:id="@+id/group_cover_fetch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_cover_fetch_default"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_cover_fetch_default"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+        <RadioButton
+            android:id="@+id/radio_cover_fetch_bing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_cover_fetch_bing"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_cover_fetch_all_source"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_cover_fetch_all_source"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_cover_fetch_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+    <!-- 功能 22：封面流背景 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:text="@string/settings_coverflow_bg_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_coverflow_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_coverflow_bg_black"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_coverflow_bg_black"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_coverflow_bg_custom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_coverflow_bg_custom"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_coverflow_bg_theme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_coverflow_bg_theme"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_coverflow_bg_color_label"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/et_coverflow_bg_color"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_md3_field"
+            android:hint="@string/settings_coverflow_bg_color_hint"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters"
+            android:maxLength="9"
+            android:singleLine="true"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_coverflow_bg_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 功能 23：全屏歌词背景 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:text="@string/settings_full_lyrics_bg_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <RadioGroup
+        android:id="@+id/group_full_lyrics_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/radio_full_lyrics_bg_normal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_full_lyrics_bg_normal"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_full_lyrics_bg_gaussian"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_full_lyrics_bg_gaussian"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <RadioButton
+            android:id="@+id/radio_full_lyrics_bg_solid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_full_lyrics_bg_solid"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </RadioGroup>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_full_lyrics_bg_color_label"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/et_full_lyrics_bg_color"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_md3_field"
+            android:hint="@string/settings_full_lyrics_bg_color_hint"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters"
+            android:maxLength="9"
+            android:singleLine="true"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_full_lyrics_bg_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_settings_cancel"
+            style="@style/Md3OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_cancel" />
+
+        <Button
+            android:id="@+id/btn_settings_confirm"
+            style="@style/Md3FilledButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:text="@string/settings_confirm" />
+    </LinearLayout>
+</LinearLayout>

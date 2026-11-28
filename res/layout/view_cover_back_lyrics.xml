@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 集成模式：点击封面后翻转出来的「纯歌词」背面板。
+     顶部只有大号歌名，下方整块区域全部留给歌词；
+     不包含进度条、时间与播放按钮。标题支持手势：
+     左滑下一曲、右滑上一曲、双击播放 / 暂停。 -->
+<wza.Cover.flow.LiquidGlassView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cover_back_panel"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_cover_back"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingLeft="18dp"
+    android:paddingRight="18dp"
+    android:paddingTop="18dp"
+    android:paddingBottom="18dp">
+
+    <TextView
+        android:id="@+id/back_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2"
+        android:paddingBottom="10dp"
+        android:text="@string/app_name"
+        android:textColor="@color/cw_text_primary"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <wza.Cover.flow.LyricsView
+        android:id="@+id/back_lyrics_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</wza.Cover.flow.LiquidGlassView>

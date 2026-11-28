@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:paddingLeft="16dp"
+    android:paddingTop="16dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:padding="16dp"
+        android:text="@string/lx_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <!-- 当前音源（只读）；添加、排序与清除在设置 → 音源设置选项 -->
+    <TextView
+        android:id="@+id/lx_source_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_source_none"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/lx_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lx_source_required"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <!-- 搜索平台：聚合 / 网易云 / 酷我 / 酷狗 / QQ / 咪咕 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/lx_platform_label"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <Spinner
+            android:id="@+id/lx_platform_spinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- 搜索：输入歌名后点「搜索」 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/lx_search_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_md3_field"
+            android:hint="@string/lx_search_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/md3_text_primary"
+            android:textColorHint="@color/md3_text_secondary" />
+
+        <Button
+            android:id="@+id/btn_lx_search"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/lx_search_action" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/lx_result_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_md3_card"
+        android:divider="@color/md3_outline_variant"
+        android:dividerHeight="1dp"
+        android:padding="8dp"
+        android:visibility="gone" />
+
+    <!-- 承载音源脚本的隐藏 WebView（由 LxEngine 放进这个容器） -->
+    <FrameLayout
+        android:id="@+id/lx_web_container"
+        android:layout_width="1dp"
+        android:layout_height="1dp" />
+
+    <Button
+        android:id="@+id/btn_lx_game"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/game_title" />
+
+    <Button
+        android:id="@+id/btn_lx_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_close" />
+</LinearLayout>

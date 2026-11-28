@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:padding="16dp"
+        android:text="@string/mv_settings_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/mv_settings_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <Switch
+        android:id="@+id/switch_mv_auto_best"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/mv_auto_best"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/mv_query_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_md3_field"
+        android:hint="@string/mv_search_name_hint"
+        android:maxLines="1"
+        android:padding="12dp"
+        android:textColor="@color/md3_text_primary"
+        android:textColorHint="@color/md3_text_secondary" />
+
+    <Button
+        android:id="@+id/btn_mv_search_query"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/mv_search_by_name" />
+
+    <Button
+        android:id="@+id/btn_mv_search_current"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/mv_search_current" />
+
+    <Button
+        android:id="@+id/btn_mv_settings_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lx_sources_close" />
+</LinearLayout>

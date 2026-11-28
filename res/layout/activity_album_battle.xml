@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:padding="16dp"
+        android:text="@string/album_battle_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/album_battle_setup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/et_battle_album_user"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_md3_field"
+            android:hint="@string/album_battle_user_album_hint"
+            android:maxLines="1"
+            android:padding="12dp"
+            android:textColor="@color/md3_text_primary"
+            android:textColorHint="@color/md3_text_secondary" />
+
+        <EditText
+            android:id="@+id/et_battle_album_bot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_md3_field"
+            android:hint="@string/album_battle_bot_album_hint"
+            android:maxLines="1"
+            android:padding="12dp"
+            android:textColor="@color/md3_text_primary"
+            android:textColorHint="@color/md3_text_secondary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/album_battle_bot_mode"
+            android:textColor="@color/md3_text_primary" />
+
+        <RadioGroup
+            android:id="@+id/rg_battle_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rb_battle_random"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/album_battle_mode_random" />
+
+            <RadioButton
+                android:id="@+id/rb_battle_ai"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/album_battle_mode_ai" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btn_battle_start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/album_battle_start" />
+
+        <TextView
+            android:id="@+id/tv_battle_setup_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/album_battle_setup_hint"
+            android:textColor="@color/md3_text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/album_battle_game"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_battle_round"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tv_battle_score"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tv_battle_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_md3_field"
+            android:padding="12dp"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tv_battle_songs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/md3_text_secondary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btn_battle_choose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/album_battle_choose_song" />
+
+        <Button
+            android:id="@+id/btn_battle_next"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/album_battle_next_round" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_battle_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/lx_sources_close" />
+</LinearLayout>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:padding="16dp"
+        android:text="@string/lx_playlist_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingExtra="3dp"
+        android:text="@string/lx_playlist_intro"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/btn_lx_playlist_import"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/lx_playlist_import" />
+
+    <Button
+        android:id="@+id/btn_lx_playlist_new"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_playlist_new" />
+
+    <Button
+        android:id="@+id/btn_lx_playlist_ai"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_playlist_ai_new" />
+
+    <Button
+        android:id="@+id/btn_lx_playlist_clear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_playlist_clear" />
+
+    <ListView
+        android:id="@+id/playlist_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_md3_card"
+        android:divider="@color/md3_outline_variant"
+        android:dividerHeight="1dp"
+        android:padding="8dp" />
+
+    <TextView
+        android:id="@+id/lx_playlist_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:lineSpacingExtra="4dp"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/btn_lx_playlist_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lx_playlist_close" />
+
+</LinearLayout>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:padding="16dp"
+        android:text="@string/lyrics_chain_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/et_chain_artist"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_md3_field"
+        android:hint="@string/lyrics_chain_artist_hint"
+        android:maxLines="1"
+        android:padding="12dp"
+        android:textColor="@color/md3_text_primary"
+        android:textColorHint="@color/md3_text_secondary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_chain_library"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/lyrics_chain_from_library" />
+
+        <Button
+            android:id="@+id/btn_chain_artist"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/lyrics_chain_from_artist" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_chain_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lyrics_chain_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tv_chain_question"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_md3_field"
+        android:padding="14dp"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="17sp" />
+
+    <EditText
+        android:id="@+id/et_chain_answer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_md3_field"
+        android:hint="@string/lyrics_chain_answer_hint"
+        android:maxLines="1"
+        android:padding="12dp"
+        android:textColor="@color/md3_text_primary"
+        android:textColorHint="@color/md3_text_secondary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_chain_submit"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/lyrics_chain_submit" />
+
+        <Button
+            android:id="@+id/btn_chain_next"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="@string/lyrics_chain_next" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_chain_score"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/btn_chain_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/lx_sources_close" />
+</LinearLayout>

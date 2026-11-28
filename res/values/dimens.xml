@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 横屏右侧控制面板顶部的留白：给固定在整个屏幕右上角的设置按钮让位，
+         避免按钮压住面板第一行的曲目信息 -->
+    <dimen name="land_panel_top_inset">56dp</dimen>
+
+    <!-- 「浮层」模式（横屏与竖屏）：封面流占满全屏，卡片上方留出这句歌词的高度 -->
+    <dimen name="overlay_lyrics_band">44dp</dimen>
+    <!-- 横屏「浮层」模式：封面流下方的透明控制栏高度（曲目信息 + 进度条 + 按钮行）；
+         竖屏浮层模式不预留这一高度 —— 底部控制栏是渐隐浮层，倒影直接沉进它的渐隐里 -->
+    <dimen name="overlay_hud_band">146dp</dimen>
+    <!-- 见 PlayerPreferences.LANDSCAPE_MODE_OVERLAY 与 layout/activity_main_overlay.xml -->
+</resources>

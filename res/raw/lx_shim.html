@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LX Engine</title>
+</head>
+<body>
+<script>
+/*
+ * LX 音乐自定义音源（用户 API v2）的运行环境。
+ *
+ * 页面本身不做任何网络请求：音源脚本里的 lx.request 会同步调用 Java 侧
+ * LxNative.request（HttpURLConnection），结果再以 JSON 字符串返回给脚本。
+ * 搜索 / 取播放地址由 Java 侧通过 __lxSearch / __lxResolve 触发，
+ * 结果分别回调到 LxNative.onSearchResult / LxNative.onResolveResult。
+ */
+(function () {
+  'use strict';
+
+  var EVENT_NAMES = { request: 'request', inited: 'inited', updateAlert: 'updateAlert' };
+  var handlers = {};
+
+  var MD5_K = [];
+  var MD5_S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+    5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+    4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+    6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+
+  /** 紧凑版 MD5：不少音源用它给接口参数签名。 */
+  function md5(text) {
+    var i;
+    for (i = 0; i < 64; i++) {
+      MD5_K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+    }
+    var bytes = [];
+    var source = String(text);
+    for (i = 0; i < source.length; i++) {
+      var code = source.charCodeAt(i);
+      if (code < 0x80) {
+        bytes.push(code);
+      } else if (code < 0x800) {
+        bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+      } else {
+        bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+      }
+    }
+    var bitLength = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) {
+      bytes.push(0);
+    }
+    for (i = 0; i < 8; i++) {
+      bytes.push((bitLength >>> (8 * i)) & 0xff);
+    }
+
+    var a0 = 0x67452301;
+    var b0 = 0xefcdab89;
+    var c0 = 0x98badcfe;
+    var d0 = 0x10325476;
+
+    for (var offset = 0; offset < bytes.length; offset += 64) {
+      var M = [];
+      for (i = 0; i < 16; i++) {
+        M[i] = bytes[offset + i * 4] | (bytes[offset + i * 4 + 1] << 8)
+          | (bytes[offset + i * 4 + 2] << 16) | (bytes[offset + i * 4 + 3] << 24);
+      }
+      var A = a0;
+      var B = b0;
+      var C = c0;
+      var D = d0;
+      for (var k = 0; k < 64; k++) {
+        var F;
+        var g;
+        if (k < 16) {
+          F = (B & C) | (~B & D);
+          g = k;
+        } else if (k < 32) {
+          F = (D & B) | (~D & C);
+          g = (5 * k + 1) % 16;
+        } else if (k < 48) {
+          F = B ^ C ^ D;
+          g = (3 * k + 5) % 16;
+        } else {
+          F = C ^ (B | ~D);
+          g = (7 * k) % 16;
+        }
+        F = (F + A + MD5_K[k] + M[g]) | 0;
+        A = D;
+        D = C;
+        C = B;
+        var shift = MD5_S[k];
+        B = (B + ((F << shift) | (F >>> (32 - shift)))) | 0;
+      }
+      a0 = (a0 + A) | 0;
+      b0 = (b0 + B) | 0;
+      c0 = (c0 + C) | 0;
+      d0 = (d0 + D) | 0;
+    }
+
+    function hexLE(value) {
+      var out = '';
+      for (var j = 0; j < 4; j++) {
+        out += ('0' + ((value >>> (8 * j)) & 0xff).toString(16)).slice(-2);
+      }
+      return out;
+    }
+
+    return hexLE(a0) + hexLE(b0) + hexLE(c0) + hexLE(d0);
+  }
+
+  var lx = window.lx || {};
+
+  lx.EVENT_NAMES = EVENT_NAMES;
+  lx.env = { getUserAgent: function () { return navigator.userAgent; } };
+  lx.version = { version: '2.0.0', lang: 'zh_cn' };
+  // 洛雪音源脚本会读取当前脚本信息（例如 source-ver 请求头）。
+  lx.currentScriptInfo = {
+    name: '',
+    description: '',
+    version: '1.0.0',
+    author: '',
+    homepage: '',
+    rawScript: ''
+  };
+
+  lx.utils = {
+    buffer: {
+      from: function (data, encoding) {
+        if (encoding === 'base64' && typeof data === 'string') {
+          var raw = atob(data);
+          var out = [];
+          for (var i = 0; i < raw.length; i++) {
+            out.push(raw.charCodeAt(i));
+          }
+          return out;
+        }
+        return data;
+      },
+      bufToString: function (data) {
+        if (typeof data === 'string') {
+          return data;
+        }
+        if (!data || typeof data.length !== 'number') {
+          return String(data);
+        }
+        var text = '';
+        for (var i = 0; i < data.length; i++) {
+          text += String.fromCharCode(data[i] & 0xff);
+        }
+        return text;
+      }
+    },
+    crypto: {
+      md5: function (text) { return md5(text); },
+      randomBytes: function (size) {
+        var out = '';
+        for (var i = 0; i < size; i++) {
+          out += ('0' + Math.floor(Math.random() * 256).toString(16)).slice(-2);
+        }
+        return out;
+      },
+      aesEncrypt: function () { throw new Error('lx.utils.crypto.aesEncrypt 暂不支持'); },
+      rsaEncrypt: function () { throw new Error('lx.utils.crypto.rsaEncrypt 暂不支持'); }
+    },
+    zlib: {
+      inflate: function () { throw new Error('lx.utils.zlib 暂不支持'); },
+      deflate: function () { throw new Error('lx.utils.zlib 暂不支持'); }
+    },
+    str2b64: function (text) { return btoa(unescape(encodeURIComponent(String(text)))); },
+    sizeFormate: function (size) {
+      if (!size) { return '0 B'; }
+      if (size < 1024) { return size + ' B'; }
+      if (size < 1024 * 1024) { return (size / 1024).toFixed(1) + ' KB'; }
+      return (size / 1024 / 1024).toFixed(1) + ' MB';
+    },
+    formatPlayTime: function (seconds) {
+      var value = Math.max(0, Math.floor(seconds || 0));
+      var m = Math.floor(value / 60);
+      var s = value % 60;
+      return m + ':' + (s < 10 ? '0' + s : s);
+    }
+  };
+
+  /** 音源脚本里的 HTTP 请求：同步走 Java 侧，回调式与返回值式两种写法都支持。 */
+  lx.request = function (url, options, callback) {
+    var opts = options || {};
+    var body = opts.body == null ? ''
+      : (typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body));
+    var headers = opts.headers || {};
+    var raw = LxNative.request(String(url), String(opts.method || 'GET'),
+      JSON.stringify(headers), String(body));
+    var parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (e) {
+      parsed = { status: 0, body: '', headers: {}, error: '响应无法解析' };
+    }
+    var responseBody = parsed.body || '';
+    var contentType = '';
+    var responseHeaders = parsed.headers || {};
+    for (var headerName in responseHeaders) {
+      if (String(headerName).toLowerCase() === 'content-type') {
+        contentType = String(responseHeaders[headerName]).toLowerCase();
+        break;
+      }
+    }
+    // 部分音源（如长青）直接把 res.body 当成 JSON 对象读 res.body.data.url，
+    // 另一些音源则 JSON.parse(res.body)。用 String 包装对象并挂上解析后的字段，
+    // 两种写法都能工作。
+    if (typeof responseBody === 'string' && responseBody.length > 0
+        && (contentType.indexOf('json') >= 0
+          || /^\s*[\[{]/.test(responseBody))) {
+      try {
+        var parsedBody = JSON.parse(responseBody);
+        if (parsedBody && typeof parsedBody === 'object' && !Array.isArray(parsedBody)) {
+          var bodyObject = Object(responseBody);
+          for (var key in parsedBody) {
+            if (Object.prototype.hasOwnProperty.call(parsedBody, key)) {
+              bodyObject[key] = parsedBody[key];
+            }
+          }
+          responseBody = bodyObject;
+        }
+      } catch (e) {
+        // 不是合法 JSON：继续返回原始字符串
+      }
+    }
+    var result = {
+      statusCode: parsed.status || 0,
+      statusMessage: parsed.statusMessage || '',
+      body: responseBody,
+      headers: responseHeaders
+    };
+    if (typeof callback === 'function') {
+      callback(null, result);
+      return result;
+    }
+    return result;
+  };
+
+  lx.on = function (event, handler) { handlers[event] = handler; };
+  lx.send = function () { };
+  lx.callback = function () { };
+
+  window.lx = lx;
+  globalThis.lx = lx;
+
+  function emit(event, data) {
+    var handler = handlers[event];
+    if (!handler) {
+      return Promise.reject(new Error('该音源没有注册 ' + event + ' 处理器'));
+    }
+    return Promise.resolve().then(function () { return handler(data); });
+  }
+
+  window.__lxProbe = function () {
+    return handlers[EVENT_NAMES.request] ? 'ok' : 'none';
+  };
+
+  window.__lxSearch = function (keyword, page, limit) {
+    emit(EVENT_NAMES.request, {
+      source: '',
+      action: 'musicSearch',
+      info: { keyword: keyword, page: page, limit: limit }
+    }).then(function (result) {
+      LxNative.onSearchResult(JSON.stringify({ ok: true, data: result }));
+    })['catch'](function (error) {
+      LxNative.onSearchResult(JSON.stringify({ ok: false, error: String((error && error.message) || error) }));
+    });
+  };
+
+  window.__lxResolve = function (musicJson, quality) {
+    var info;
+    try {
+      info = JSON.parse(musicJson);
+    } catch (e) {
+      LxNative.onResolveResult('', '歌曲信息无法解析');
+      return;
+    }
+    emit(EVENT_NAMES.request, {
+      source: info.source || '',
+      action: 'musicUrl',
+      info: { type: quality || '128k', musicInfo: info }
+    }).then(function (url) {
+      if ((typeof url === 'string' || url instanceof String) && String(url).length > 0) {
+        LxNative.onResolveResult(String(url), '');
+      } else {
+        LxNative.onResolveResult('', '音源没有返回可播放地址');
+      }
+    })['catch'](function (error) {
+      LxNative.onResolveResult('', String((error && error.message) || error));
+    });
+  };
+
+  function pickUrl(value) {
+    if (!value) return '';
+    if (typeof value === 'string' || value instanceof String) return String(value);
+    if (typeof value === 'object') {
+      var url = value.url || value.pic || value.img || '';
+      return (typeof url === 'string' || url instanceof String) ? String(url) : '';
+    }
+    return '';
+  }
+
+  function stripLeadingTags(line) {
+    return String(line || '').replace(/^\s*(?:\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\])+\s*/, '');
+  }
+
+  function mergeBilingual(original, translation) {
+    if (!translation) return original;
+    var orig = String(original).split(/\r?\n/);
+    var trans = String(translation).split(/\r?\n/);
+    var out = [];
+    var index = 0;
+    for (var i = 0; i < orig.length; i++) {
+      var line = orig[i];
+      out.push(line);
+      var match = /\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]/.exec(line);
+      if (!match) continue;
+      if (index >= trans.length) continue;
+      var text = stripLeadingTags(trans[index]);
+      index++;
+      if (text.length > 0) out.push(match[0] + text);
+    }
+    return out.join('\n');
+  }
+
+  function lyricText(value) {
+    if (!value) return '';
+    if (typeof value === 'string' || value instanceof String) return String(value);
+    if (typeof value !== 'object') return '';
+    var lyric = value.lyric || value.lrc || '';
+    if (lyric && typeof lyric === 'object') lyric = lyric.lyric || '';
+    var data = value.data;
+    if (!lyric && data && typeof data === 'object') {
+      lyric = data.lyric || data.lrc || '';
+      if (lyric && typeof lyric === 'object') lyric = lyric.lyric || '';
+    }
+    var translation = value.tlyric || '';
+    if (!translation && data && typeof data === 'object') translation = data.tlyric || '';
+    if (typeof translation !== 'string' && !(translation instanceof String)) translation = '';
+    if ((typeof lyric !== 'string' && !(lyric instanceof String)) || String(lyric).length === 0) return '';
+    return mergeBilingual(String(lyric), String(translation));
+  }
+
+  window.__lxPic = function (musicJson) {
+    var info;
+    try { info = JSON.parse(musicJson); } catch (e) { LxNative.onPicResult('', '歌曲信息无法解析'); return; }
+    emit(EVENT_NAMES.request, {
+      source: info.source || '',
+      action: 'pic',
+      info: { musicInfo: info }
+    }).then(function (result) {
+      var url = pickUrl(result);
+      if (url.length > 0) LxNative.onPicResult(url, '');
+      else LxNative.onPicResult('', '音源没有返回封面地址');
+    })['catch'](function (error) {
+      LxNative.onPicResult('', String((error && error.message) || error));
+    });
+  };
+
+  window.__lxLyric = function (musicJson) {
+    var info;
+    try { info = JSON.parse(musicJson); } catch (e) { LxNative.onLyricResult('', '歌曲信息无法解析'); return; }
+    emit(EVENT_NAMES.request, {
+      source: info.source || '',
+      action: 'lyric',
+      info: { musicInfo: info }
+    }).then(function (result) {
+      var text = lyricText(result);
+      if (text.length > 0) LxNative.onLyricResult(text, '');
+      else LxNative.onLyricResult('', '音源没有返回歌词');
+    })['catch'](function (error) {
+      LxNative.onLyricResult('', String((error && error.message) || error));
+    });
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 简洁界面：双击歌词浮出的进度条（可拖动跳转，停手 6 秒后自动收起）。
+     由 activity_main / layout-land/activity_main / activity_main_overlay 通过 <include> 引入，
+     默认 visibility="gone"，显隐与自动收起由 MainActivity 控制。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_progress_pill"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="12dp"
+    android:paddingTop="4dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/simple_time_position"
+        android:layout_width="42dp"
+        android:layout_height="wrap_content"
+        android:text="@string/time_zero"
+        android:textColor="@color/cw_text_muted"
+        android:textSize="11sp" />
+
+    <SeekBar
+        android:id="@+id/simple_seek_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:max="1000"
+        android:progressBackgroundTint="@color/cw_seek_track"
+        android:progressTint="@color/cw_dot_active"
+        android:thumbTint="@color/cw_dot_active" />
+
+    <TextView
+        android:id="@+id/simple_time_duration"
+        android:layout_width="42dp"
+        android:layout_height="wrap_content"
+        android:gravity="right"
+        android:text="@string/time_zero"
+        android:textColor="@color/cw_text_muted"
+        android:textSize="11sp" />
+</LinearLayout>

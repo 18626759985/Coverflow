@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:padding="16dp"
+        android:text="@string/lx_sources_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_engine_loading"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btn_lx_source_add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/lx_sources_add" />
+
+    <Button
+        android:id="@+id/btn_lx_source_clear_all"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lx_sources_clear" />
+
+    <Button
+        android:id="@+id/btn_lx_routing_settings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lx_routing_open" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/lx_quality_label"
+            android:textColor="@color/md3_text_primary"
+            android:textSize="14sp" />
+
+        <Spinner
+            android:id="@+id/lx_source_quality_spinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <Switch
+        android:id="@+id/switch_online_word_lyrics"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_online_word_lyrics"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lx_online_word_lyrics_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <Switch
+        android:id="@+id/switch_segment_rendering"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_segment_rendering"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lx_segment_rendering_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/lx_sources_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/lx_sources_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
+    <ListView
+        android:id="@+id/lx_sources_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:background="@null"
+        android:divider="@null"
+        android:dividerHeight="8dp" />
+
+    <Button
+        android:id="@+id/btn_lx_sources_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lx_sources_close" />
+</LinearLayout>

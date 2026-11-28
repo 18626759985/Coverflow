@@ -1,0 +1,32 @@
+# 构建产物与本地环境
+build/
+gradle/
+.gradle/
+.idea/
+bin/
+gen/
+META-INF/
+local.properties
+android.jar
+*.jks
+*.keystore
+*.log
+.DS_Store
+
+# 打包文件与录屏等大体积文件
+*.apk
+/*.zip
+/*.tar.gz
+/*.mp4
+*.bak
+
+# 本地设置备份与临时音源文件
+coverflow_settings*.txt
+/*.js
+
+# AiCode 本地配置与附件
+.aicode/
+.tmp/
+ai_chats/
+
+# 保留需要的资源：assets/lx_sources.zip 不在此忽略

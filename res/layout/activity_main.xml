@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cw_background">
+
+    <wza.Cover.flow.CoverFlowView
+        android:id="@+id/cover_flow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 顶部区域：右上角设置按钮 + 歌词面板（清屏播放时只隐藏歌词面板） -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/btn_settings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_circle_button"
+            android:contentDescription="@string/cd_settings"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_settings" />
+
+        <LinearLayout
+            android:id="@+id/lyrics_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_lyrics_scrim"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingLeft="26dp"
+            android:paddingTop="20dp"
+            android:paddingRight="26dp"
+            android:paddingBottom="30dp">
+
+            <wza.Cover.flow.LyricsView
+                android:id="@+id/lyrics_view"
+                android:layout_width="match_parent"
+                android:layout_height="118dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <wza.Cover.flow.LiquidGlassView
+        android:id="@+id/hud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_hud_scrim"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="22dp"
+        android:paddingTop="28dp"
+        android:paddingRight="22dp"
+        android:paddingBottom="18dp">
+
+        <TextView
+            android:id="@+id/track_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/app_name"
+            android:textColor="@color/cw_text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/track_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:maxLines="1"
+            android:textColor="@color/cw_text_secondary"
+            android:textSize="10sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/time_position"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:text="@string/time_zero"
+                android:textColor="@color/cw_text_muted"
+                android:textSize="11sp" />
+
+            <SeekBar
+                android:id="@+id/seek_bar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:max="1000"
+                android:progressBackgroundTint="@color/cw_seek_track"
+                android:progressTint="@color/cw_dot_active"
+                android:thumbTint="@color/cw_dot_active" />
+
+            <TextView
+                android:id="@+id/time_duration"
+                android:layout_width="40dp"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                android:text="@string/time_zero"
+                android:textColor="@color/cw_text_muted"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btn_previous"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_circle_button"
+                android:contentDescription="@string/cd_previous"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_previous" />
+
+            <ImageButton
+                android:id="@+id/btn_play"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_circle_button"
+                android:contentDescription="@string/cd_play"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_play" />
+
+            <ImageButton
+                android:id="@+id/btn_next"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_circle_button"
+                android:contentDescription="@string/cd_next"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_next" />
+        </LinearLayout>
+
+    </wza.Cover.flow.LiquidGlassView>
+
+    <!-- 清屏播放时浮出的播放/暂停键 -->
+    <ImageButton
+        android:id="@+id/btn_quick_play"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="36dp"
+        android:background="@drawable/bg_circle_button"
+        android:contentDescription="@string/cd_play"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_play"
+        android:visibility="gone" />
+
+    <!-- 简洁界面：双击歌词浮出的进度条（显隐与自动收起由 MainActivity 控制） -->
+    <include
+        android:id="@+id/simple_progress_panel"
+        layout="@layout/view_simple_progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="24dp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/status_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:letterSpacing="0.04"
+        android:text="@string/status_scanning"
+        android:textColor="@color/cw_text_muted"
+        android:textSize="13sp" />
+</FrameLayout>

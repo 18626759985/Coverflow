@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 系统深色模式：MD3 深色设置主题 -->
+    <style name="SettingsTheme" parent="AppTheme">
+        <item name="android:colorAccent">@color/md3_primary</item>
+        <item name="android:colorControlActivated">@color/md3_primary</item>
+        <item name="android:colorControlNormal">@color/md3_outline_variant</item>
+        <item name="android:colorControlHighlight">@color/md3_ripple</item>
+        <item name="android:windowBackground">@color/md3_background</item>
+        <item name="android:statusBarColor">@color/md3_background</item>
+        <item name="android:navigationBarColor">@color/md3_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:buttonStyle">@style/Md3SettingsButton</item>
+        <item name="android:alertDialogTheme">@style/Md3DialogTheme</item>
+    </style>
+
+    <style name="Md3DialogTheme" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_md3_dialog</item>
+        <item name="android:colorAccent">@color/md3_primary</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowMinWidthMajor">72%</item>
+        <item name="android:buttonStyle">@style/Md3SettingsButton</item>
+        <item name="android:textColorPrimary">@color/md3_text_primary</item>
+        <item name="android:textColorSecondary">@color/md3_text_secondary</item>
+    </style>
+</resources>

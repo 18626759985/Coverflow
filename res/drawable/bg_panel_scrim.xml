@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 横屏右侧控制面板的遮罩：自左向右由半透明渐变为近实色，
+     既能让舞台与面板自然衔接，又保证面板上的文字/按钮有足够对比度 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:centerColor="#CC000000"
+        android:endColor="#FA000000"
+        android:startColor="#80000000" />
+</shape>

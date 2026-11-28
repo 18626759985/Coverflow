@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#3F51B5</color>
+    <color name="primary_dark">#303F9F</color>
+    <color name="accent">#FF9800</color>
+
+    <!-- Cover Flow 深色主题（对应 HTML 的 #000 舞台 / #15151b 卡片） -->
+    <color name="cw_background">#FF000000</color>
+    <color name="cw_card">#FF15151B</color>
+    <color name="cw_panel">#FF0A0A10</color>
+    <color name="cw_text_primary">#FFFFFFFF</color>
+    <color name="cw_text_secondary">#B3FFFFFF</color>
+    <color name="cw_text_muted">#80FFFFFF</color>
+    <color name="cw_hint">#40FFFFFF</color>
+    <color name="cw_dot">#2EFFFFFF</color>
+    <color name="cw_dot_active">#FFFFFFFF</color>
+    <color name="cw_seek_track">#33FFFFFF</color>
+
+    <!-- MD3 表面与强调色（默认浅色；深色见 values-night/colors.xml） -->
+    <color name="md3_background">#FFF8F5FA</color>
+    <color name="md3_surface">#FFFFFBFE</color>
+    <color name="md3_surface_high">#FFF3EDF7</color>
+    <color name="md3_surface_highest">#FFECE6F0</color>
+    <color name="md3_primary">#FF6750A4</color>
+    <color name="md3_on_primary">#FFFFFFFF</color>
+    <color name="md3_primary_container">#FFEADDFF</color>
+    <color name="md3_on_primary_container">#FF21005D</color>
+    <color name="md3_outline">#FF79747E</color>
+    <color name="md3_outline_variant">#FFCAC4D0</color>
+    <color name="md3_text_primary">#FF1D1B20</color>
+    <color name="md3_text_secondary">#FF49454F</color>
+    <color name="md3_ripple">#336750A4</color>
+    <color name="md3_dialog_scrim">#99000000</color>
+
+    <!-- 液态玻璃：统一深色磨砂玻璃，保证浅色/深色系统下都可读 -->
+    <color name="md3_glass_window">#D90A0A10</color>
+    <color name="md3_glass_surface">#990F0E14</color>
+    <color name="md3_glass_surface_high">#CC1D1A24</color>
+    <color name="md3_glass_stroke">#55FFFFFF</color>
+</resources>
