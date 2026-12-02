@@ -38,7 +38,7 @@ public final class LxSource {
     private static final int MIN_BYTES = 32;
     private static final int MAX_BYTES = 4 * 1024 * 1024;
     private static final String BUNDLED_ASSET = "lx_sources.zip";
-    private static final String KEY_BUNDLED_DONE = "bundled_sources_v2";
+    private static final String KEY_BUNDLED_DONE = "bundled_sources_v5";
     private static int sourceVersion;
 
     /** 音源列表版本：导入、删除、排序、启用/禁用变化时递增。 */

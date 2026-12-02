@@ -76,7 +76,41 @@ public class LxSourceSettingsActivity extends ThemedActivity implements View.OnC
                         LxSourceSettingsActivity.this, isChecked);
             }
         });
+        setupMultiSourceSettings();
         refresh();
+    }
+
+    private void setupMultiSourceSettings() {
+        final Switch multi = (Switch) findViewById(R.id.switch_multi_source);
+        final Spinner count = (Spinner) findViewById(R.id.lx_multi_source_count_spinner);
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_spinner_item,
+                new String[]{"2", "3", "4"});
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        count.setAdapter(adapter);
+        int saved = PlayerPreferences.getMultiSourceResolveCount(this);
+        count.setSelection(Math.max(0, Math.min(2, saved - 2)));
+        multi.setChecked(PlayerPreferences.isMultiSourceResolveEnabled(this));
+        count.setEnabled(multi.isChecked());
+        multi.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
+                PlayerPreferences.setMultiSourceResolveEnabled(
+                        LxSourceSettingsActivity.this, isChecked);
+                count.setEnabled(isChecked);
+            }
+        });
+        count.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                PlayerPreferences.setMultiSourceResolveCount(
+                        LxSourceSettingsActivity.this, position + 2);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
     }
 
     private void setupQualitySpinner() {

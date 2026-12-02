@@ -29,14 +29,17 @@ import android.view.ViewParent;
  */
 public class BaseActivity extends Activity {
 
+    private String appliedLanguageSignature;
+
     @Override
     protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(GlobalBackground.wrap(newBase));
+        super.attachBaseContext(LanguageManager.wrap(GlobalBackground.wrap(newBase)));
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        appliedLanguageSignature = LanguageManager.signature(this);
         CrashLogger.install(this);
         DefaultSettings.applyIfNeeded(this);
         applyOrientation(PlayerPreferences.getOrientation(this));
@@ -51,6 +54,12 @@ public class BaseActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        String language = LanguageManager.signature(this);
+        if (appliedLanguageSignature != null && !appliedLanguageSignature.equals(language)) {
+            appliedLanguageSignature = language;
+            recreate();
+            return;
+        }
         // 从设置界面返回时，方向可能已经改动，这里再应用一次
         applyOrientation(PlayerPreferences.getOrientation(this));
         applyStatusBar(PlayerPreferences.isHideStatusBar(this));

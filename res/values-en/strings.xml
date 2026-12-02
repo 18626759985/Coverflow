@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CoverFlazw</string>
+
+    <string name="about_app_version">Version %1$s</string>
+    <string name="about_check_update">Check for updates</string>
+    <string name="about_checking_update">Checking for updates…</string>
+    <string name="about_latest_version">You are using the latest version</string>
+    <string name="about_new_version">Version %1$s is available. Opening download page.</string>
+    <string name="about_check_update_failed">Update check failed: %1$s</string>
+    <string name="about_developer">Developed by vvzan@qq.com</string>
+    <string name="about_feedback">Feedback and support: email me</string>
+    <string name="about_open_source_notice">This software was open-sourced on GitHub on 2026.11.28 22:47. Repository: https://github.com/18626759985/CoverFlazw/</string>
+    <string name="about_bilibili">Fox God\'s Bilibili profile\nhttps://b23.tv/qmAxYK9</string>
+    <string name="about_author_avatar">Author avatar</string>
+    <string name="about_close_hint">Tap to close</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Appearance · Playback · Cover Flow · Online sources</string>
+    <string name="settings_search">Search settings</string>
+    <string name="settings_search_title">Search settings</string>
+    <string name="settings_search_hint">Enter a feature name, for example: lyrics, cover, sleep</string>
+    <string name="settings_search_empty">No matching settings</string>
+    <string name="settings_search_song_filter">Song filter</string>
+    <string name="settings_search_about">About</string>
+
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_open">About this app</string>
+    <string name="settings_about_hint">Developer information, version and feedback email</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_hint">Choose the app language, or import a JSON language pack. Follow system by default.</string>
+    <string name="settings_language_follow_system">Follow system</string>
+    <string name="settings_language_zh">简体中文</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_pack">Imported language pack</string>
+    <string name="settings_language_import">Import language pack (JSON)</string>
+    <string name="settings_language_imported">Language pack imported: %1$s</string>
+    <string name="settings_language_import_failed">Language pack import failed: %1$s</string>
+    <string name="settings_language_pack_required">Import a language pack first</string>
+
+    <string name="account_title">Account management</string>
+    <string name="account_open">Account management</string>
+    <string name="account_not_logged_in">Account: not signed in</string>
+    <string name="backup_title">Backup &amp; restore</string>
+    <string name="backup_close">Close</string>
+
+    <string name="settings_lx_sources_open">Source settings</string>
+    <string name="settings_lx_open">Online search</string>
+    <string name="settings_lx_playlist_open">LX playlists</string>
+    <string name="mv_settings_open">Online MV</string>
+    <string name="game_title">Games</string>
+    <string name="ai_settings_open">AI settings</string>
+    <string name="settings_backup_title">Backup &amp; restore</string>
+    <string name="settings_backup_open">Open backup &amp; restore</string>
+    <string name="settings_backup_hint">Export all current settings to a file, then restore them on a new device. Settings only; music and covers are not included.</string>
+    <string name="settings_netdisk_title">Cloud drive</string>
+    <string name="settings_netdisk_open">Open cloud drive</string>
+    <string name="settings_song_filter_title">Song filter</string>
+    <string name="settings_song_filter_open">Open song filter</string>
+    <string name="settings_integrated_title">Integrated mode</string>
+    <string name="settings_integrated_slide_flip">Swipe to flip cards</string>
+    <string name="settings_integrated_settings_anim_title">Long-press settings animation</string>
+    <string name="settings_integrated_settings_anim_expand">Continuous expand (current)</string>
+    <string name="settings_integrated_settings_anim_rotate">Rotate and expand (4.4.29)</string>
+    <string name="lyrics_translation_title">Lyrics translation</string>
+    <string name="lyrics_translation_hint">When the lyrics language differs from the app language, translate them with the configured AI. Off by default.</string>
+</resources>

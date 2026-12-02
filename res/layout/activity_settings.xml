@@ -931,7 +931,13 @@
     <Spinner
         android:id="@+id/spinner_integrated_settings_anim"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_md3_field"
+        android:popupBackground="@color/md3_surface"
+        android:spinnerMode="dropdown"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp" />
 
     <Button
         android:id="@+id/btn_album_cover_manager"
@@ -1177,6 +1183,42 @@
         android:text="@string/settings_cover_info_off"
         android:textColor="@color/md3_text_secondary"
         android:textSize="12sp" />
+    <!-- 功能 18：关于（开发者信息与反馈邮箱） -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="@string/settings_language_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <Spinner
+        android:id="@+id/spinner_language"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_md3_field"
+        android:popupBackground="@color/md3_surface"
+        android:spinnerMode="dropdown"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp" />
+
+    <Button
+        android:id="@+id/btn_import_language"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minWidth="0dp"
+        android:text="@string/settings_language_import" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_language_hint"
+        android:textColor="@color/md3_text_secondary"
+        android:textSize="12sp" />
+
     <!-- 功能 18：关于（开发者信息与反馈邮箱） -->
     <TextView
         android:layout_width="match_parent"

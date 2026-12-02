@@ -27,7 +27,7 @@ import java.util.Locale;
  */
 public class AboutActivity extends Activity {
 
-    public static final String APP_VERSION = "4.4.36";
+    public static final String APP_VERSION = "4.4.52";
     private static final String SHARE_ID = "a95925287eba4";
     private static final String SHARE_URL = "https://drive.uc.cn/s/a95925287eba4?public=1";
     private static final String TOKEN_URL =
@@ -43,7 +43,7 @@ public class AboutActivity extends Activity {
 
     @Override
     protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(GlobalBackground.wrap(newBase));
+        super.attachBaseContext(LanguageManager.wrap(GlobalBackground.wrap(newBase)));
     }
 
     @Override

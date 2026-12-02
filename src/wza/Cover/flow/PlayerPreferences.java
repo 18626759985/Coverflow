@@ -137,6 +137,18 @@ public final class PlayerPreferences {
     private static final String KEY_ONLINE_WORD_LYRICS = "online_word_lyrics";
     private static final String KEY_ONLINE_WORD_LYRICS_VERSION =
             "online_word_lyrics_version";
+    /** 歌词翻译开关：关闭时保持原始歌词。 */
+    private static final String KEY_LYRICS_TRANSLATION = "lyrics_translation";
+    /** 多音源并行解析。 */
+    private static final String KEY_MULTI_SOURCE_RESOLVE = "multi_source_resolve";
+    private static final String KEY_MULTI_SOURCE_COUNT = "multi_source_count";
+    /** 在线双人猜曲：RustDesk 式服务器配置、房间 ID、游玩号。 */
+    private static final String KEY_ONLINE_GUESS_ID_SERVER = "online_guess_id_server";
+    private static final String KEY_ONLINE_GUESS_RELAY_SERVER = "online_guess_relay_server";
+    private static final String KEY_ONLINE_GUESS_API_SERVER = "online_guess_api_server";
+    private static final String KEY_ONLINE_GUESS_KEY = "online_guess_key";
+    private static final String KEY_ONLINE_GUESS_ROOM = "online_guess_room";
+    private static final String KEY_ONLINE_GUESS_PLAYER = "online_guess_player";
     private static final String KEY_LOCAL_WORD_LYRICS = "local_word_lyrics";
     private static final String KEY_LOCAL_WORD_LYRICS_VERSION =
             "local_word_lyrics_version";
@@ -959,7 +971,7 @@ public final class PlayerPreferences {
     }
 
     public static boolean isAutoCheckUpdate(Context context) {
-        return prefs(context).getBoolean(KEY_AUTO_CHECK_UPDATE, false);
+        return prefs(context).getBoolean(KEY_AUTO_CHECK_UPDATE, true);
     }
 
     public static void setAutoCheckUpdate(Context context, boolean enabled) {
@@ -993,6 +1005,80 @@ public final class PlayerPreferences {
 
     public static boolean isOnlineWordLyricsEnabled(Context context) {
         return prefs(context).getBoolean(KEY_ONLINE_WORD_LYRICS, true);
+    }
+
+    public static boolean isLyricsTranslationEnabled(Context context) {
+        return prefs(context).getBoolean(KEY_LYRICS_TRANSLATION, false);
+    }
+
+    public static void setLyricsTranslationEnabled(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_LYRICS_TRANSLATION, enabled).apply();
+    }
+
+    public static boolean isMultiSourceResolveEnabled(Context context) {
+        return prefs(context).getBoolean(KEY_MULTI_SOURCE_RESOLVE, false);
+    }
+
+    public static void setMultiSourceResolveEnabled(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_MULTI_SOURCE_RESOLVE, enabled).apply();
+    }
+
+    public static int getMultiSourceResolveCount(Context context) {
+        int value = prefs(context).getInt(KEY_MULTI_SOURCE_COUNT, 2);
+        return Math.max(2, Math.min(4, value));
+    }
+
+    public static void setMultiSourceResolveCount(Context context, int count) {
+        prefs(context).edit().putInt(KEY_MULTI_SOURCE_COUNT,
+                Math.max(2, Math.min(4, count))).apply();
+    }
+
+    public static String getOnlineGuessRelay(Context context) {
+        return prefs(context).getString(KEY_ONLINE_GUESS_API_SERVER, "");
+    }
+
+    public static String getOnlineGuessIdServer(Context context) {
+        return prefs(context).getString(KEY_ONLINE_GUESS_ID_SERVER, "");
+    }
+
+    public static String getOnlineGuessRelayServer(Context context) {
+        return prefs(context).getString(KEY_ONLINE_GUESS_RELAY_SERVER, "");
+    }
+
+    public static String getOnlineGuessApiServer(Context context) {
+        return prefs(context).getString(KEY_ONLINE_GUESS_API_SERVER, "");
+    }
+
+    public static String getOnlineGuessKey(Context context) {
+        return prefs(context).getString(KEY_ONLINE_GUESS_KEY, "");
+    }
+
+    public static void setOnlineGuessServers(Context context, String idServer,
+            String relayServer, String apiServer, String key) {
+        prefs(context).edit()
+                .putString(KEY_ONLINE_GUESS_ID_SERVER, idServer == null ? "" : idServer.trim())
+                .putString(KEY_ONLINE_GUESS_RELAY_SERVER, relayServer == null ? "" : relayServer.trim())
+                .putString(KEY_ONLINE_GUESS_API_SERVER, apiServer == null ? "" : apiServer.trim())
+                .putString(KEY_ONLINE_GUESS_KEY, key == null ? "" : key.trim())
+                .apply();
+    }
+
+    public static String getOnlineGuessRoom(Context context) {
+        return prefs(context).getString(KEY_ONLINE_GUESS_ROOM, "");
+    }
+
+    public static void setOnlineGuessRoom(Context context, String value) {
+        prefs(context).edit().putString(KEY_ONLINE_GUESS_ROOM,
+                value == null ? "" : value.trim()).apply();
+    }
+
+    public static String getOnlineGuessPlayer(Context context) {
+        return prefs(context).getString(KEY_ONLINE_GUESS_PLAYER, "");
+    }
+
+    public static void setOnlineGuessPlayer(Context context, String value) {
+        prefs(context).edit().putString(KEY_ONLINE_GUESS_PLAYER,
+                value == null ? "" : value.trim()).apply();
     }
 
     public static void setOnlineWordLyricsEnabled(Context context, boolean enabled) {

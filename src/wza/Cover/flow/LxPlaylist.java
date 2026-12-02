@@ -646,6 +646,11 @@ public final class LxPlaylist {
         return createPlaylist(context, parse(text), "");
     }
 
+    /** 从其它平台链接导入时同时写入歌单名称。 */
+    public static int importText(Context context, String text, String name) {
+        return createPlaylist(context, parse(text), name);
+    }
+
     /**
      * 导入一份歌单文件内容（字节）：纯 JSON、base64、gzip / zlib 压缩、zip 压缩包都能识别。
      *

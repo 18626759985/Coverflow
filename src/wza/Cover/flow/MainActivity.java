@@ -236,6 +236,14 @@ public class MainActivity extends BaseActivity implements
     private static final List<Track> sessionOnlineTracks = new ArrayList<Track>();
     /** 解析导入曲目播放地址用的 LX 引擎（第一次真正需要时才创建隐藏的 WebView）。 */
     private LxEngine resolveEngine;
+    private final java.util.List<LxEngine> parallelResolveEngines =
+            new java.util.ArrayList<LxEngine>();
+    private final java.util.List<android.webkit.WebView> parallelResolveViews =
+            new java.util.ArrayList<android.webkit.WebView>();
+    private int parallelResolveToken;
+    private boolean parallelResolving;
+    private int parallelFailures;
+    private String parallelLastError;
     /** 解析引擎的隐藏 WebView：销毁前要先从视图树里摘下来，才能安全 destroy。 */
     private android.webkit.WebView resolveView;
     /** 正在等待解析播放地址的导入曲目，以及它在播放列表里的下标。 */
@@ -268,6 +276,8 @@ public class MainActivity extends BaseActivity implements
     private final Set<Integer> failedAdvanceIndices = new HashSet<Integer>();
     /** 已经做过跨平台搜索兜底的曲目 id：直链失败后最多换平台重试一次。 */
     private final Set<Long> crossPlatformTried = new HashSet<Long>();
+    /** 在线搜索曲目失败重开一次，避免直接跳到下一首。 */
+    private final Set<Long> onlineFailureRetried = new HashSet<Long>();
     // 开始旋转动画时背面的播放控制面板是否展开着（集成模式）。
     // 封面翻到背面后 CoverFlowView 直接跳过正面绘制，旋转会被面板完全挡住，
     // 因此开始前先把面板无动画地收起，动画结束后再按这个标记翻回来。
@@ -307,6 +317,8 @@ public class MainActivity extends BaseActivity implements
     private LyricsView lyricsView;
     private volatile int lyricsGeneration;
     private Lyrics currentLyrics = Lyrics.EMPTY;
+    /** 当前歌词翻译任务标识，避免同一首歌重复请求 AI 翻译。 */
+    private String lyricsTranslationKey;
     /** 当前歌词对应的曲目 id；用于判断背面板显示的是不是正在播放的那一首。 */
     private long currentLyricsTrackId = Long.MIN_VALUE;
     /** 最近一次已完成的歌词读取所对应的曲目 id（即使结果为空也记下，避免反复重读）。 */
@@ -333,6 +345,7 @@ public class MainActivity extends BaseActivity implements
     private int lyricsBlurMode;
     private int lyricsAlignment;
     private int lyricsWordAnimation;
+    private boolean appliedLyricsTranslation;
     private boolean cleanMode;
     /** 简洁界面：只显示封面流与歌词，见 {@link PlayerPreferences#isSimpleUi}。 */
     private boolean simpleMode;
@@ -554,6 +567,7 @@ public class MainActivity extends BaseActivity implements
         lyricsBlurMode = PlayerPreferences.getLyricsBlurMode(this);
         lyricsAlignment = PlayerPreferences.getLyricsAlignment(this);
         lyricsWordAnimation = PlayerPreferences.getLyricsWordAnimation(this);
+        appliedLyricsTranslation = PlayerPreferences.isLyricsTranslationEnabled(this);
         coverBackBackground = PlayerPreferences.getCoverBackBackground(this);
         appliedCoverBackBackground = coverBackBackground;
         coverBackLayout = PlayerPreferences.getCoverBackLayout(this);
@@ -880,6 +894,14 @@ public class MainActivity extends BaseActivity implements
             lyricsAlignment = alignment;
             lyricsWordAnimation = wordAnimation;
             applyLyricsPreferences();
+        }
+        boolean translationEnabled = PlayerPreferences.isLyricsTranslationEnabled(this);
+        if (translationEnabled != appliedLyricsTranslation) {
+            appliedLyricsTranslation = translationEnabled;
+            Track current = player == null ? null : player.getCurrentTrack();
+            if (current != null) {
+                loadLyrics(current);
+            }
         }
         // 睡眠计时：0 表示关闭，非 0 表示重新开始计时
         int sleepMinutes = PlayerPreferences.getSleepMinutes(this);
@@ -3787,6 +3809,7 @@ public class MainActivity extends BaseActivity implements
         }
         if (!autoAdvance) {
             clearCrossfadePreload();
+            onlineFailureRetried.clear();
             failedAdvanceIndices.clear();
             crossPlatformTried.clear();
             preview128Tried.clear();
@@ -4174,6 +4197,138 @@ public class MainActivity extends BaseActivity implements
         }).start();
     }
 
+    /** 多音源并行解析：每个音源一个隐藏引擎，先成功的地址胜出。 */
+    private boolean startParallelResolve(org.json.JSONObject info, String quality,
+            int wantedSource) {
+        if (info == null) return false;
+        int total = LxSource.count(this);
+        java.util.List<Integer> indexes = new java.util.ArrayList<Integer>();
+        if (wantedSource >= 0 && wantedSource < total
+                && LxSource.isEnabled(this, wantedSource)
+                && !LxSource.isCooling(this, wantedSource)) {
+            indexes.add(wantedSource);
+        }
+        for (int i = 0; i < total; i++) {
+            if (indexes.size() >= PlayerPreferences.getMultiSourceResolveCount(this)) break;
+            if (i == wantedSource || !LxSource.isEnabled(this, i)
+                    || LxSource.isCooling(this, i)) continue;
+            indexes.add(i);
+        }
+        if (indexes.size() < 2) return false;
+        cancelParallelResolve();
+        final int token = ++parallelResolveToken;
+        parallelResolving = true;
+        parallelFailures = 0;
+        parallelLastError = null;
+        ViewGroup root = (ViewGroup) findViewById(android.R.id.content);
+        for (int i = 0; i < indexes.size(); i++) {
+            final int sourceIndex = indexes.get(i);
+            ParallelResolveListener listener = new ParallelResolveListener(
+                    token, sourceIndex, info, quality);
+            LxEngine engine = new LxEngine(this, listener);
+            listener.engine = engine;
+            android.webkit.WebView view = engine.createView();
+            if (view != null && root != null) {
+                root.addView(view, new FrameLayout.LayoutParams(1, 1));
+                parallelResolveViews.add(view);
+            }
+            parallelResolveEngines.add(engine);
+            engine.startAt(sourceIndex, false);
+        }
+        return true;
+    }
+
+    private void cancelParallelResolve() {
+        parallelResolveToken++;
+        parallelResolving = false;
+        parallelFailures = 0;
+        parallelLastError = null;
+        for (int i = 0; i < parallelResolveEngines.size(); i++) {
+            parallelResolveEngines.get(i).release();
+        }
+        parallelResolveEngines.clear();
+        ViewGroup root = (ViewGroup) findViewById(android.R.id.content);
+        for (int i = 0; i < parallelResolveViews.size(); i++) {
+            android.webkit.WebView view = parallelResolveViews.get(i);
+            if (root != null && view.getParent() == root) root.removeView(view);
+            view.destroy();
+        }
+        parallelResolveViews.clear();
+    }
+
+    private void finishParallelResolve(int token, String url, String error) {
+        if (token != parallelResolveToken || !parallelResolving) return;
+        if (url != null && url.length() > 0) {
+            parallelResolveToken++;
+            parallelResolving = false;
+            for (int i = 0; i < parallelResolveEngines.size(); i++) {
+                parallelResolveEngines.get(i).release();
+            }
+            parallelResolveEngines.clear();
+            ViewGroup root = (ViewGroup) findViewById(android.R.id.content);
+            for (int i = 0; i < parallelResolveViews.size(); i++) {
+                android.webkit.WebView view = parallelResolveViews.get(i);
+                if (root != null && view.getParent() == root) root.removeView(view);
+                view.destroy();
+            }
+            parallelResolveViews.clear();
+            onResolved(url, null);
+            return;
+        }
+        parallelFailures++;
+        if (error != null && error.length() > 0) parallelLastError = error;
+        if (parallelFailures >= parallelResolveEngines.size()) {
+            String message = parallelLastError == null ? "" : parallelLastError;
+            parallelResolveToken++;
+            cancelParallelResolve();
+            onResolved("", message);
+        }
+    }
+
+    private final class ParallelResolveListener implements LxEngine.Listener {
+        private final int token;
+        private final int sourceIndex;
+        private final org.json.JSONObject info;
+        private final String quality;
+        LxEngine engine;
+
+        ParallelResolveListener(int token, int sourceIndex, org.json.JSONObject info,
+                String quality) {
+            this.token = token;
+            this.sourceIndex = sourceIndex;
+            this.info = info;
+            this.quality = quality;
+        }
+
+        @Override
+        public void onEngineReady(boolean success, String message) {
+            if (token != parallelResolveToken || !parallelResolving) return;
+            if (!success) {
+                finishParallelResolve(token, "", message);
+                return;
+            }
+            if (engine != null) engine.resolve(info, quality);
+        }
+
+        @Override
+        public void onSearchResult(String json) {
+        }
+
+        @Override
+        public void onResolveResult(String url, String error) {
+            if (token != parallelResolveToken || !parallelResolving) return;
+            finishParallelResolve(token, url, error);
+        }
+
+        @Override
+        public void onPicResult(String url, String error) {
+        }
+
+        @Override
+        public void onLyricResult(String text, String error) {
+        }
+    }
+
     /** 确保解析用的 LX 引擎已经创建并开始加载音源（隐藏的 1×1 WebView）。 */
     private void ensureResolveEngine() {
         if (resolveEngine == null) {
@@ -4221,6 +4376,10 @@ public class MainActivity extends BaseActivity implements
             return;
         }
         int wantedSource = route == null ? 0 : route.sourceIndex;
+        if (PlayerPreferences.isMultiSourceResolveEnabled(this)
+                && startParallelResolve(info, pendingResolveQuality, wantedSource)) {
+            return;
+        }
         if (wantedSource != appliedResolveSourceIndex) {
             appliedResolveSourceIndex = wantedSource;
             resolveEngine.startAt(wantedSource, true);
@@ -6178,6 +6337,21 @@ public class MainActivity extends BaseActivity implements
         if (tracks.size() <= 1 || !player.hasTrack()) {
             return false;
         }
+        // 在线搜索曲目没有歌单解析信息，若音源实际返回的是 30 秒试听片段，
+        // 不能把它当成正常播放结束直接切下一首。
+        Track current = player.getCurrentTrack();
+        long actualDuration = player.getDurationMs();
+        long expectedDuration = current == null ? 0L : current.durationMs;
+        boolean suspiciousPreview = current != null && current.online
+                && !current.imported && actualDuration > 0L
+                && actualDuration < 60000L
+                && (expectedDuration <= 0L
+                        ? actualDuration < 45000L
+                        : actualDuration < expectedDuration - 15000L);
+        if (suspiciousPreview) {
+            showTransientStatus(getString(R.string.lx_preview_only));
+            return true;
+        }
         int next = nextIndex();
         if (!LxPlaylist.isPlaylistTrack(tracks.get(next))) {
             return false;
@@ -6248,6 +6422,17 @@ public class MainActivity extends BaseActivity implements
             showTransientStatus(getString(R.string.lx_playlist_resolving));
             startLoadingAnimation();
             searchAlternativePlatform(failed, failedIndex, true, true);
+            return true;
+        }
+        // 在线搜索曲目只有直链 URL，没有歌单解析信息。播放失败时先重开同一首，
+        // 不能直接交给播放器自动跳到下一首。
+        if (failed != null && failed.online && !failed.imported) {
+            if (onlineFailureRetried.add(failed.id)) {
+                showTransientStatus(getString(R.string.lx_playlist_resolving));
+                player.play(tracks, failedIndex);
+                return true;
+            }
+            showTransientStatus(getString(R.string.lx_online_playback_stopped));
             return true;
         }
         if (!LxPlaylist.isPlaylistTrack(tracks.get(failedIndex))
@@ -6549,17 +6734,19 @@ public class MainActivity extends BaseActivity implements
                 return;
             }
             final Lyrics lyrics = LyricsReader.read(MainActivity.this, track);
-            mainHandler.post(new LyricsResultTask(lyrics, generation));
+            mainHandler.post(new LyricsResultTask(lyrics, generation, track));
         }
     }
 
     private final class LyricsResultTask implements Runnable {
         private final Lyrics lyrics;
         private final int generation;
+        private final Track track;
 
-        LyricsResultTask(Lyrics lyrics, int generation) {
+        LyricsResultTask(Lyrics lyrics, int generation, Track track) {
             this.lyrics = lyrics;
             this.generation = generation;
+            this.track = track;
         }
 
         @Override
@@ -6575,6 +6762,100 @@ public class MainActivity extends BaseActivity implements
             currentLyrics = lyrics;
             pushLyricsState();
             pushLyricsPlayback(player.getPositionMs(), player.getDurationMs());
+            maybeTranslateLyrics(lyrics, track, generation);
+        }
+    }
+
+    /** 歌词语言与当前应用语言不同时，按行请求 AI 翻译并作为双语歌词显示。 */
+    private void maybeTranslateLyrics(final Lyrics lyrics, final Track track, final int generation) {
+        if (!PlayerPreferences.isLyricsTranslationEnabled(this)) return;
+        if (lyrics == null || lyrics.isEmpty() || track == null) return;
+        if (PlayerPreferences.getAiApi(this).length() == 0
+                || PlayerPreferences.getAiKey(this).length() == 0
+                || PlayerPreferences.getAiModel(this).length() == 0) {
+            return;
+        }
+        String target = LanguageManager.targetLanguageCode(this);
+        if (target.length() == 0) return;
+        StringBuilder sample = new StringBuilder();
+        for (int i = 0; i < lyrics.size() && i < 40; i++) {
+            sample.append(lyrics.line(i)).append('\n');
+        }
+        String source = detectLyricsLanguage(sample.toString());
+        if (source.length() == 0 || source.equals(target)) return;
+        if (lyrics.hasTranslation()) {
+            String translated = "";
+            for (int i = 0; i < lyrics.size(); i++) {
+                translated = lyrics.translationLine(i);
+                if (translated.length() > 0) break;
+            }
+            if (target.equals(detectLyricsLanguage(translated))) return;
+        }
+        final String key = track.id + ":" + generation + ":" + target;
+        if (key.equals(lyricsTranslationKey)) return;
+        lyricsTranslationKey = key;
+        final String[] lines = new String[lyrics.size()];
+        for (int i = 0; i < lines.length; i++) lines[i] = lyrics.line(i);
+        final String targetName = LanguageManager.targetLanguageName(this);
+        AiRecommendationClient.translateLines(this, targetName, lines,
+                new AiRecommendationClient.TextCallback() {
+                    @Override
+                    public void onFinished(final String text, String error) {
+                        if (error != null && error.length() > 0) return;
+                        final String[] translated = parseTranslatedLines(text, lines.length);
+                        if (translated == null) return;
+                        mainHandler.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (generation != lyricsGeneration || isFinishing()
+                                        || isDestroyed() || currentLyricsTrackId != track.id) {
+                                    return;
+                                }
+                                currentLyrics = lyrics.withTranslations(translated);
+                                pushLyricsState();
+                            }
+                        });
+                    }
+                });
+    }
+
+    private static String detectLyricsLanguage(String text) {
+        if (text == null) return "";
+        int kana = 0, hangul = 0, cyrillic = 0, han = 0, latin = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            Character.UnicodeBlock block = Character.UnicodeBlock.of(c);
+            if (block == Character.UnicodeBlock.HIRAGANA
+                    || block == Character.UnicodeBlock.KATAKANA) kana++;
+            else if (block == Character.UnicodeBlock.HANGUL_SYLLABLES
+                    || block == Character.UnicodeBlock.HANGUL_JAMO) hangul++;
+            else if (block == Character.UnicodeBlock.CYRILLIC) cyrillic++;
+            else if (block == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS
+                    || block == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS_EXTENSION_A) han++;
+            else if (Character.isLetter(c) && c < 0x0250) latin++;
+        }
+        if (kana > 0) return "ja";
+        if (hangul > 0) return "ko";
+        if (cyrillic > latin && cyrillic > 0) return "ru";
+        if (han > latin && han > 0) return "zh";
+        if (latin > 0) return "en";
+        return "";
+    }
+
+    private static String[] parseTranslatedLines(String text, int count) {
+        if (text == null) return null;
+        String value = text.trim();
+        int start = value.indexOf('[');
+        int end = value.lastIndexOf(']');
+        if (start < 0 || end <= start) return null;
+        try {
+            org.json.JSONArray array = new org.json.JSONArray(value.substring(start, end + 1));
+            if (array.length() < count) return null;
+            String[] result = new String[count];
+            for (int i = 0; i < count; i++) result[i] = array.optString(i, "");
+            return result;
+        } catch (Exception e) {
+            return null;
         }
     }
 
@@ -6656,6 +6937,7 @@ public class MainActivity extends BaseActivity implements
         // 在线封面/歌词的回调指向本界面，销毁时必须解绑
         OnlineMedia.setListener(null);
         // 解析导入歌单用的 LX 引擎：销毁 WebView，避免持有已销毁的界面
+        cancelParallelResolve();
         if (resolveView != null && resolveView.getParent() instanceof ViewGroup) {
             ((ViewGroup) resolveView.getParent()).removeView(resolveView);
         }

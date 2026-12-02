@@ -634,6 +634,11 @@ public final class Lyrics {
         return value == null ? "" : value;
     }
 
+    /** 用外部翻译结果生成一份带译文的歌词，保留原有时间轴与逐字信息。 */
+    public Lyrics withTranslations(String[] translated) {
+        return new Lyrics(lines, times, wordTimes, wordOffsets, translated, endTimes);
+    }
+
     /** 该行的毫秒时间戳，无时间轴时返回 -1。 */
     public long timeAt(int index) {
         if (index < 0 || index >= times.length) {

@@ -33,6 +33,13 @@
         android:text="@string/lx_playlist_import" />
 
     <Button
+        android:id="@+id/btn_lx_playlist_link"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/lx_playlist_link_import" />
+
+    <Button
         android:id="@+id/btn_lx_playlist_new"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

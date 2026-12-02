@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_md3_top_bar"
+        android:padding="16dp"
+        android:text="@string/online_guess_title"
+        android:textColor="@color/md3_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/online_guess_id_server"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_md3_field"
+                android:hint="@string/online_guess_id_server_hint"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:textColor="@color/md3_text_primary"
+                android:textColorHint="@color/md3_text_secondary" />
+
+            <EditText
+                android:id="@+id/online_guess_relay_server"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_md3_field"
+                android:hint="@string/online_guess_relay_server_hint"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:textColor="@color/md3_text_primary"
+                android:textColorHint="@color/md3_text_secondary" />
+
+            <EditText
+                android:id="@+id/online_guess_api_server"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_md3_field"
+                android:hint="@string/online_guess_api_server_hint"
+                android:inputType="textUri"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:textColor="@color/md3_text_primary"
+                android:textColorHint="@color/md3_text_secondary" />
+
+            <EditText
+                android:id="@+id/online_guess_key"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_md3_field"
+                android:hint="@string/online_guess_key_hint"
+                android:inputType="textVisiblePassword"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:textColor="@color/md3_text_primary"
+                android:textColorHint="@color/md3_text_secondary" />
+
+            <EditText
+                android:id="@+id/online_guess_room"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_md3_field"
+                android:hint="@string/online_guess_room_hint"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:textColor="@color/md3_text_primary"
+                android:textColorHint="@color/md3_text_secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/online_guess_player"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_md3_field"
+                    android:hint="@string/online_guess_player_hint"
+                    android:maxLines="1"
+                    android:padding="12dp"
+                    android:textColor="@color/md3_text_primary"
+                    android:textColorHint="@color/md3_text_secondary" />
+
+                <EditText
+                    android:id="@+id/online_guess_peer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_md3_field"
+                    android:hint="@string/online_guess_peer_hint"
+                    android:maxLines="1"
+                    android:padding="12dp"
+                    android:textColor="@color/md3_text_primary"
+                    android:textColorHint="@color/md3_text_secondary" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/online_guess_artist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_md3_field"
+                android:hint="@string/online_guess_artist_hint"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:textColor="@color/md3_text_primary"
+                android:textColorHint="@color/md3_text_secondary" />
+
+            <Button
+                android:id="@+id/btn_online_guess_start"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/online_guess_start" />
+
+            <TextView
+                android:id="@+id/online_guess_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/online_guess_idle"
+                android:textColor="@color/md3_text_secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/online_guess_score"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/md3_text_primary"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/online_guess_option1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="" />
+
+            <Button
+                android:id="@+id/online_guess_option2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="" />
+
+            <Button
+                android:id="@+id/online_guess_option3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="" />
+
+            <Button
+                android:id="@+id/online_guess_option4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="" />
+
+            <Button
+                android:id="@+id/btn_online_guess_replay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/online_guess_replay" />
+
+            <FrameLayout
+                android:id="@+id/online_guess_web"
+                android:layout_width="1dp"
+                android:layout_height="1dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btn_online_guess_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lx_sources_close" />
+</LinearLayout>

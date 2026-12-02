@@ -349,40 +349,58 @@ public final class UpdateChecker {
     private static void downloadFile(String url, String pugs, String token, File target)
             throws Exception {
         target.getParentFile().mkdirs();
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
-        connection.setConnectTimeout(15000);
-        connection.setReadTimeout(60000);
-        connection.setInstanceFollowRedirects(true);
-        connection.setRequestProperty("User-Agent", token != null && token.length() > 0
-                ? "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-                        + " (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-                : GUEST_UA);
-        connection.setRequestProperty("Referer", "https://drive.uc.cn/");
-        connection.setRequestProperty("Accept", "*/*");
-        String cookie = "";
-        if (pugs != null && pugs.length() > 0) cookie = pugs;
-        if (token != null && token.length() > 0) {
-            cookie = cookie.length() > 0 ? cookie + "; " + token : token;
-        }
-        if (cookie.length() > 0) connection.setRequestProperty("Cookie", cookie);
-        InputStream input = null;
-        FileOutputStream output = null;
-        try {
-            int status = connection.getResponseCode();
-            if (status < 200 || status >= 300) {
-                throw new Exception("下载失败：HTTP " + status);
+        String tokenCookie = token == null ? "" : token.trim();
+        String pugsCookie = pugs == null ? "" : pugs.trim();
+        String[] cookies = new String[]{
+                pugsCookie.length() > 0 && tokenCookie.length() > 0
+                        ? pugsCookie + "; " + tokenCookie
+                        : (tokenCookie.length() > 0 ? tokenCookie : pugsCookie),
+                pugsCookie,
+                ""
+        };
+        Exception last = null;
+        for (int attempt = 0; attempt < cookies.length; attempt++) {
+            HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(60000);
+            connection.setInstanceFollowRedirects(true);
+            connection.setRequestProperty("User-Agent", attempt == 0
+                    ? "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+                            + " (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                    : GUEST_UA);
+            connection.setRequestProperty("Referer", "https://drive.uc.cn/");
+            connection.setRequestProperty("Origin", "https://drive.uc.cn");
+            connection.setRequestProperty("Accept", "*/*");
+            if (cookies[attempt].length() > 0) {
+                connection.setRequestProperty("Cookie", cookies[attempt]);
             }
-            input = connection.getInputStream();
-            output = new FileOutputStream(target);
-            byte[] chunk = new byte[32 * 1024];
-            int read;
-            while ((read = input.read(chunk)) > 0) output.write(chunk, 0, read);
-            output.flush();
-        } finally {
-            if (input != null) try { input.close(); } catch (Exception ignored) {}
-            if (output != null) try { output.close(); } catch (Exception ignored) {}
-            connection.disconnect();
+            InputStream input = null;
+            FileOutputStream output = null;
+            try {
+                int status = connection.getResponseCode();
+                if (status >= 200 && status < 300) {
+                    input = connection.getInputStream();
+                    output = new FileOutputStream(target);
+                    byte[] chunk = new byte[32 * 1024];
+                    int read;
+                    while ((read = input.read(chunk)) > 0) output.write(chunk, 0, read);
+                    output.flush();
+                    return;
+                }
+                String body = readText(connection.getErrorStream());
+                last = new Exception("下载失败：HTTP " + status
+                        + (body.length() == 0 ? "" : " " + body));
+                if (status != 401 && status != 403) break;
+            } catch (Exception e) {
+                last = e;
+            } finally {
+                if (input != null) try { input.close(); } catch (Exception ignored) {}
+                if (output != null) try { output.close(); } catch (Exception ignored) {}
+                connection.disconnect();
+            }
         }
+        target.delete();
+        throw last == null ? new Exception("下载失败") : last;
     }
 
     private static String findPugs(HttpURLConnection connection) {

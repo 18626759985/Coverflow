@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -160,6 +161,8 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
     private EditText crossfadeInput;
     private Switch integratedSlideFlipSwitch;
     private Spinner integratedSettingsAnimSpinner;
+    private Spinner languageSpinner;
+    private static final int REQUEST_LANGUAGE_PACK = 1401;
     private Switch volumeBalanceSwitch;
     private SeekBar volumeBalanceSeek;
     private TextView volumeBalanceValue;
@@ -197,6 +200,7 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
         integratedSlideFlipSwitch = (Switch) findViewById(R.id.switch_integrated_slide_flip);
         integratedSettingsAnimSpinner =
                 (Spinner) findViewById(R.id.spinner_integrated_settings_anim);
+        languageSpinner = (Spinner) findViewById(R.id.spinner_language);
         statusBarSwitch = (Switch) findViewById(R.id.switch_hide_status_bar);
         landscapeGroup = (RadioGroup) findViewById(R.id.group_landscape_mode);
         portraitGroup = (RadioGroup) findViewById(R.id.group_portrait_mode);
@@ -260,6 +264,7 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
         integratedSettingsAnimSpinner.setSelection(
                 PlayerPreferences.getIntegratedSettingsAnimation(this)
                         == PlayerPreferences.INTEGRATED_SETTINGS_ANIMATION_ROTATE ? 1 : 0);
+        setupLanguageSpinner();
         statusBarSwitch.setChecked(PlayerPreferences.isHideStatusBar(this));
         coverInfoSwitch.setChecked(PlayerPreferences.isCoverInfo(this));
         autoCheckUpdateSwitch.setChecked(PlayerPreferences.isAutoCheckUpdate(this));
@@ -418,6 +423,7 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
         findViewById(R.id.btn_lyrics_settings).setOnClickListener(this);
         findViewById(R.id.btn_backup_settings).setOnClickListener(this);
         findViewById(R.id.btn_account_management).setOnClickListener(this);
+        findViewById(R.id.btn_import_language).setOnClickListener(this);
         findViewById(R.id.btn_about).setOnClickListener(this);
         findViewById(R.id.btn_lx_search_settings).setOnClickListener(this);
         findViewById(R.id.btn_lx_source_settings).setOnClickListener(this);
@@ -485,6 +491,8 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
             startActivity(new Intent(this, BackupActivity.class));
         } else if (id == R.id.btn_account_management) {
             startActivity(new Intent(this, AccountActivity.class));
+        } else if (id == R.id.btn_import_language) {
+            importLanguagePack();
         } else if (id == R.id.btn_about) {
             startActivity(new Intent(this, AboutActivity.class));
         } else if (id == R.id.btn_netdisk_settings) {
@@ -576,6 +584,8 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
         addSearchEntry(R.string.settings_integrated_settings_anim_title,
                 R.id.spinner_integrated_settings_anim,
                 "长按 设置 动画 翻转 旋转 扩展");
+        addSearchEntry(R.string.settings_language_title, R.id.spinner_language,
+                "语言 英语 English 中文 跟随系统 语言包 import");
         addSearchEntry(R.string.album_cover_manager_title, R.id.btn_album_cover_manager,
                 "专辑 封面 上传 管理 删除 批量");
         addSearchEntry(R.string.settings_cover_back_bg_title, R.id.group_cover_back_bg,
@@ -1051,6 +1061,97 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
         return PlayerPreferences.COVER_BACK_BG_SOLID;
     }
 
+    private void setupLanguageSpinner() {
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this,
+                android.R.layout.simple_spinner_item,
+                new String[]{
+                        getString(R.string.settings_language_follow_system),
+                        getString(R.string.settings_language_zh),
+                        getString(R.string.settings_language_en),
+                        getString(R.string.settings_language_pack)
+                });
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        languageSpinner.setAdapter(adapter);
+        String mode = LanguagePreferences.getMode(this);
+        int position = 0;
+        if (LanguagePreferences.MODE_ZH.equals(mode)) position = 1;
+        else if (LanguagePreferences.MODE_EN.equals(mode)) position = 2;
+        else if (LanguagePreferences.MODE_PACK.equals(mode)) position = 3;
+        languageSpinner.setSelection(position);
+    }
+
+    private void importLanguagePack() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.settings_language_import)
+                .setItems(new String[]{
+                        "从文件选择 JSON",
+                        "Русский (встроенный)",
+                        "日本語（内置）"
+                }, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0) {
+                            pickLanguageFile();
+                        } else {
+                            importBundledLanguage(which == 1 ? "ru" : "ja");
+                        }
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void pickLanguageFile() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*");
+        try {
+            startActivityForResult(intent, REQUEST_LANGUAGE_PACK);
+        } catch (Exception e) {
+            Toast.makeText(this, getString(R.string.settings_language_import_failed,
+                    e.getMessage()), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void importBundledLanguage(String language) {
+        try {
+            LanguageManager.importBundledPack(this, language);
+            LanguagePreferences.setMode(this, LanguagePreferences.MODE_PACK);
+            languageSpinner.setSelection(3);
+            Toast.makeText(this, getString(R.string.settings_language_imported,
+                    LanguagePreferences.getPackName(this)), Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, getString(R.string.settings_language_import_failed,
+                    e.getMessage()), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQUEST_LANGUAGE_PACK || resultCode != RESULT_OK || data == null) {
+            return;
+        }
+        Uri uri = data.getData();
+        if (uri == null) return;
+        try {
+            java.io.InputStream input = getContentResolver().openInputStream(uri);
+            if (input == null) throw new Exception("无法读取文件");
+            try {
+                LanguageManager.importPack(this, input);
+            } finally {
+                input.close();
+            }
+            LanguagePreferences.setMode(this, LanguagePreferences.MODE_PACK);
+            languageSpinner.setSelection(3);
+            Toast.makeText(this, getString(R.string.settings_language_imported,
+                    LanguagePreferences.getPackName(this)), Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, getString(R.string.settings_language_import_failed,
+                    e.getMessage()), Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void save() {
         // 扫描的文件夹由二级界面（FolderPickerActivity）自己保存，点「确定」后立即生效
         PlayerPreferences.setCleanMode(this, cleanSwitch.isChecked());
@@ -1062,6 +1163,21 @@ public class SettingsActivity extends ThemedActivity implements View.OnClickList
                 integratedSettingsAnimSpinner.getSelectedItemPosition() == 1
                         ? PlayerPreferences.INTEGRATED_SETTINGS_ANIMATION_ROTATE
                         : PlayerPreferences.INTEGRATED_SETTINGS_ANIMATION_EXPAND);
+        int languagePosition = languageSpinner.getSelectedItemPosition();
+        if (languagePosition == 1) {
+            LanguagePreferences.setMode(this, LanguagePreferences.MODE_ZH);
+        } else if (languagePosition == 2) {
+            LanguagePreferences.setMode(this, LanguagePreferences.MODE_EN);
+        } else if (languagePosition == 3
+                && new java.io.File(getFilesDir(), LanguageManager.PACK_FILE).isFile()) {
+            LanguagePreferences.setMode(this, LanguagePreferences.MODE_PACK);
+        } else {
+            LanguagePreferences.setMode(this, LanguagePreferences.MODE_SYSTEM);
+            if (languagePosition == 3) {
+                Toast.makeText(this, R.string.settings_language_pack_required,
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
         PlayerPreferences.setHideStatusBar(this, statusBarSwitch.isChecked());
         PlayerPreferences.setCoverInfo(this, coverInfoSwitch.isChecked());
         PlayerPreferences.setLandscapeMode(this,

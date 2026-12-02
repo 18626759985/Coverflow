@@ -36,6 +36,7 @@ public class LyricsSettingsActivity extends ThemedActivity implements View.OnCli
     private Switch advancedSwitch;
     private Switch karaokeMimicSwitch;
     private Switch localWordSwitch;
+    private Switch lyricsTranslationSwitch;
     private RadioGroup alignmentGroup;
     private RadioGroup wordAnimationGroup;
     private RadioGroup blurModeGroup;
@@ -64,6 +65,7 @@ public class LyricsSettingsActivity extends ThemedActivity implements View.OnCli
         advancedSwitch = (Switch) findViewById(R.id.switch_lyrics_advanced);
         karaokeMimicSwitch = (Switch) findViewById(R.id.switch_lyrics_karaoke_mimic);
         localWordSwitch = (Switch) findViewById(R.id.switch_lyrics_local_word);
+        lyricsTranslationSwitch = (Switch) findViewById(R.id.switch_lyrics_translation);
         alignmentGroup = (RadioGroup) findViewById(R.id.group_lyrics_alignment);
         wordAnimationGroup = (RadioGroup) findViewById(R.id.group_lyrics_word_animation);
         blurModeGroup = (RadioGroup) findViewById(R.id.group_lyrics_blur_mode);
@@ -83,6 +85,8 @@ public class LyricsSettingsActivity extends ThemedActivity implements View.OnCli
         advancedSwitch.setChecked(PlayerPreferences.isLyricsAdvancedEffectEnabled(this));
         karaokeMimicSwitch.setChecked(PlayerPreferences.isLyricsKaraokeMimic(this));
         localWordSwitch.setChecked(PlayerPreferences.isLocalWordLyricsEnabled(this));
+        lyricsTranslationSwitch.setChecked(
+                PlayerPreferences.isLyricsTranslationEnabled(this));
 
         // 全屏歌词字号百分比
         fullScreenSizeSeek.setMax(PlayerPreferences.LYRICS_FULLSCREEN_SCALE_MAX_PERCENT
@@ -211,6 +215,8 @@ public class LyricsSettingsActivity extends ThemedActivity implements View.OnCli
         PlayerPreferences.setLyricsAdvancedEffectEnabled(this, advancedSwitch.isChecked());
         PlayerPreferences.setLyricsKaraokeMimic(this, karaokeMimicSwitch.isChecked());
         PlayerPreferences.setLocalWordLyricsEnabled(this, localWordSwitch.isChecked());
+        PlayerPreferences.setLyricsTranslationEnabled(this,
+                lyricsTranslationSwitch.isChecked());
         PlayerPreferences.setLyricsFullScreenScalePercent(this,
                 PlayerPreferences.LYRICS_FULLSCREEN_SCALE_MIN_PERCENT
                         + fullScreenSizeSeek.getProgress());

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="wza.Cover.flow"
-    android:versionCode="476"
-    android:versionName="4.4.36">
+    android:versionCode="492"
+    android:versionName="4.4.52">
 
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission
@@ -187,6 +187,12 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="false"
             android:label="@string/game_title"
+            android:theme="@style/SettingsTheme" />
+        <activity
+            android:name=".OnlineGuessActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:label="@string/online_guess_title"
             android:theme="@style/SettingsTheme" />
 
         <activity

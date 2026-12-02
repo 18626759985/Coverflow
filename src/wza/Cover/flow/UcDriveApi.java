@@ -244,8 +244,11 @@ public final class UcDriveApi {
         put.setDoOutput(true);
         put.setFixedLengthStreamingMode(file.length());
         put.setRequestProperty("Content-Type", contentType);
-        put.setRequestProperty("Content-MD5", contentMd5(md5));
         put.setRequestProperty("x-oss-date", ossDate);
+        put.setRequestProperty("Referer", "https://drive.uc.cn/");
+        put.setRequestProperty("Origin", "https://drive.uc.cn");
+        put.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+                + " AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
         put.setRequestProperty("x-oss-user-agent",
                 "aliyun-sdk-js/6.6.1 Chrome 98.0.4758.80 on Windows 10 64-bit");
         if (authKey.length() > 0) put.setRequestProperty("Authorization", authKey);
@@ -276,15 +279,6 @@ public final class UcDriveApi {
             throw new Exception(finishRoot.optString("message", "上传完成确认失败"));
         }
         return taskId;
-    }
-
-    private static String contentMd5(String hexMd5) throws Exception {
-        byte[] bytes = new byte[hexMd5.length() / 2];
-        for (int i = 0; i < bytes.length; i++) {
-            bytes[i] = (byte) Integer.parseInt(
-                    hexMd5.substring(i * 2, i * 2 + 2), 16);
-        }
-        return android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP);
     }
 
     private static String digest(java.io.File file, String algorithm) throws Exception {

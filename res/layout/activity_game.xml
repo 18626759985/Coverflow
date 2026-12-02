@@ -33,6 +33,13 @@
         android:text="@string/game_guess_simple" />
 
     <Button
+        android:id="@+id/btn_game_online_guess"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/game_online_guess" />
+
+    <Button
         android:id="@+id/btn_game_guess_song"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

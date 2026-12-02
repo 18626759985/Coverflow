@@ -40,7 +40,7 @@ public final class LxEngine implements LxBridge.Host {
     private static final int STATE_READY = 2;
     private static final int STATE_FAILED = 3;
     public static final int PAGE_SIZE = 30;
-    private static final long RESOLVE_TIMEOUT_MS = 5000L;
+    private static final long RESOLVE_TIMEOUT_MS = 3000L;
     private static String cachedShim;
 
     private final Context context;

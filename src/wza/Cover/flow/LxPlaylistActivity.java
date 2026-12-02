@@ -78,6 +78,7 @@ public class LxPlaylistActivity extends ThemedActivity implements View.OnClickLi
             }
         });
         findViewById(R.id.btn_lx_playlist_import).setOnClickListener(this);
+        findViewById(R.id.btn_lx_playlist_link).setOnClickListener(this);
         findViewById(R.id.btn_lx_playlist_new).setOnClickListener(this);
         findViewById(R.id.btn_lx_playlist_ai).setOnClickListener(this);
         findViewById(R.id.btn_lx_playlist_clear).setOnClickListener(this);
@@ -90,6 +91,8 @@ public class LxPlaylistActivity extends ThemedActivity implements View.OnClickLi
         int id = view.getId();
         if (id == R.id.btn_lx_playlist_import) {
             startImport();
+        } else if (id == R.id.btn_lx_playlist_link) {
+            showLinkImportDialog();
         } else if (id == R.id.btn_lx_playlist_new) {
             showNewPlaylistDialog();
         } else if (id == R.id.btn_lx_playlist_ai) {
@@ -586,6 +589,66 @@ public class LxPlaylistActivity extends ThemedActivity implements View.OnClickLi
     }
 
     /** 让用户选择要导入的 {@code .lxmc} 歌单文件。 */
+    /** 从网易云、酷狗、QQ、酷我歌单链接导入。 */
+    private void showLinkImportDialog() {
+        final EditText input = new EditText(this);
+        input.setHint(R.string.lx_playlist_link_hint);
+        input.setSingleLine(true);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.lx_playlist_link_title)
+                .setView(input)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.lx_playlist_link_import,
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                String link = input.getText().toString().trim();
+                                if (link.length() == 0) {
+                                    Toast.makeText(LxPlaylistActivity.this,
+                                            R.string.lx_playlist_link_required,
+                                            Toast.LENGTH_SHORT).show();
+                                    return;
+                                }
+                                importLink(link);
+                            }
+                        })
+                .show();
+    }
+
+    private void importLink(final String link) {
+        statusView.setText(R.string.lx_playlist_link_working);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final PlaylistLinkImporter.Result result =
+                            PlaylistLinkImporter.fetch(LxPlaylistActivity.this, link);
+                    final int count = LxPlaylist.importText(LxPlaylistActivity.this,
+                            result.songs.toString(), result.name);
+                    mainHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            statusView.setText(getString(R.string.lx_playlist_imported,
+                                    count, LxPlaylist.count(LxPlaylistActivity.this)));
+                            Toast.makeText(LxPlaylistActivity.this,
+                                    R.string.lx_playlist_link_done,
+                                    Toast.LENGTH_SHORT).show();
+                            refreshStatus();
+                        }
+                    });
+                } catch (final Exception e) {
+                    mainHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            statusView.setText(getString(R.string.lx_playlist_link_failed,
+                                    e.getMessage() == null ? "未知错误" : e.getMessage()));
+                        }
+                    });
+                }
+            }
+        }).start();
+    }
+
     private void startImport() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);

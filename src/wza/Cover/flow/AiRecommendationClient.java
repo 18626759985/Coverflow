@@ -251,6 +251,83 @@ public final class AiRecommendationClient {
         }).start();
     }
 
+    /** 把歌词逐行翻译成目标语言，返回严格 JSON 字符串数组。 */
+    public static void translateLines(final Context context, final String targetLanguage,
+            final String[] lines, final TextCallback callback) {
+        final String api = PlayerPreferences.getAiApi(context);
+        final String key = PlayerPreferences.getAiKey(context);
+        final String model = PlayerPreferences.getAiModel(context);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                if (api.length() == 0 || key.length() == 0 || model.length() == 0) {
+                    callback.onFinished("", context.getString(R.string.ai_incomplete));
+                    return;
+                }
+                HttpURLConnection connection = null;
+                try {
+                    JSONArray source = new JSONArray();
+                    for (String line : lines) source.put(line == null ? "" : line);
+                    JSONArray messages = new JSONArray();
+                    JSONObject system = new JSONObject();
+                    system.put("role", "system");
+                    system.put("content", "You are a professional lyric translator. "
+                            + "Translate every line into " + targetLanguage + ". "
+                            + "Keep the same number of lines and the same order. "
+                            + "Do not merge, split, explain or add text. "
+                            + "Output only a strict JSON array of strings, without Markdown.");
+                    messages.put(system);
+                    JSONObject user = new JSONObject();
+                    user.put("role", "user");
+                    user.put("content", "Lyrics JSON array:\n" + source.toString());
+                    messages.put(user);
+                    JSONObject body = new JSONObject();
+                    body.put("model", model);
+                    body.put("messages", messages);
+                    body.put("temperature", 0.2);
+
+                    connection = (HttpURLConnection) new URL(normalizeEndpoint(api)).openConnection();
+                    connection.setConnectTimeout(30000);
+                    connection.setReadTimeout(120000);
+                    connection.setRequestMethod("POST");
+                    connection.setDoOutput(true);
+                    connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                    connection.setRequestProperty("Authorization", "Bearer " + key);
+                    connection.setRequestProperty("Accept", "application/json");
+                    OutputStream output = connection.getOutputStream();
+                    output.write(body.toString().getBytes("UTF-8"));
+                    output.flush();
+                    output.close();
+
+                    int status = connection.getResponseCode();
+                    InputStream input = status >= 200 && status < 300
+                            ? connection.getInputStream() : connection.getErrorStream();
+                    String response = read(input);
+                    if (status < 200 || status >= 300) {
+                        callback.onFinished("", "HTTP " + status + ": " + response);
+                        return;
+                    }
+                    JSONObject root = new JSONObject(response);
+                    JSONArray choices = root.optJSONArray("choices");
+                    JSONObject message = choices == null || choices.length() == 0
+                            ? null : choices.optJSONObject(0) == null
+                                    ? null : choices.optJSONObject(0).optJSONObject("message");
+                    String text = message == null ? "" : message.optString("content", "");
+                    if (text.length() == 0) {
+                        callback.onFinished("", "AI 返回内容为空");
+                    } else {
+                        callback.onFinished(text, "");
+                    }
+                } catch (Exception e) {
+                    callback.onFinished("", e.getMessage() == null
+                            ? e.getClass().getSimpleName() : e.getMessage());
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+            }
+        }).start();
+    }
+
     public static void recommend(final Context context, final String playlistName,
             final List<String> existingSongs, final int count, final Callback callback) {
         recommendWithPrompt(context, buildUserPrompt(playlistName, existingSongs, count),
