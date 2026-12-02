@@ -285,6 +285,9 @@
     <string name="about_latest_version">当前已是最新版本</string>
     <string name="about_new_version">发现新版本 %1$s，正在打开下载页</string>
     <string name="about_check_update_failed">检测更新失败：%1$s</string>
+    <string name="about_changelog">更新日志</string>
+    <string name="about_changelog_loading">正在从 GitHub 下载更新日志…</string>
+    <string name="about_changelog_failed">更新日志下载失败：%1$s</string>
     <string name="settings_auto_check_update">打开软件时自动检测更新</string>
     <string name="settings_auto_check_update_hint">开启后每次打开软件检测 UC 分享页；有新版本时弹窗确认，没有新版本不显示提示</string>
     <string name="update_available_confirm">发现新版本 %1$s，是否打开浏览器下载？</string>

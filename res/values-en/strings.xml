@@ -8,6 +8,9 @@
     <string name="about_latest_version">You are using the latest version</string>
     <string name="about_new_version">Version %1$s is available. Opening download page.</string>
     <string name="about_check_update_failed">Update check failed: %1$s</string>
+    <string name="about_changelog">Changelog</string>
+    <string name="about_changelog_loading">Downloading changelog from GitHub…</string>
+    <string name="about_changelog_failed">Changelog download failed: %1$s</string>
     <string name="about_developer">Developed by vvzan@qq.com</string>
     <string name="about_feedback">Feedback and support: email me</string>
     <string name="about_open_source_notice">This software was open-sourced on GitHub on 2026.11.28 22:47. Repository: https://github.com/18626759985/CoverFlazw/</string>

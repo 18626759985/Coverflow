@@ -44,6 +44,14 @@
         android:minHeight="40dp"
         android:text="@string/about_check_update" />
 
+    <Button
+        android:id="@+id/btn_about_changelog"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minHeight="40dp"
+        android:text="@string/about_changelog" />
+
     <View
         android:layout_width="120dp"
         android:layout_height="1dp"

@@ -1,6 +1,7 @@
 package wza.Cover.flow;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -8,6 +9,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -27,7 +30,7 @@ import java.util.Locale;
  */
 public class AboutActivity extends Activity {
 
-    public static final String APP_VERSION = "4.4.52";
+    public static final String APP_VERSION = "4.4.53";
     private static final String SHARE_ID = "a95925287eba4";
     private static final String SHARE_URL = "https://drive.uc.cn/s/a95925287eba4?public=1";
     private static final String TOKEN_URL =
@@ -39,7 +42,11 @@ public class AboutActivity extends Activity {
                     + " (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
 
     private boolean checkingUpdate;
+    private boolean changelogLoading;
     private Button updateButton;
+    private Button changelogButton;
+    private static final String CHANGELOG_URL =
+            "https://raw.githubusercontent.com/18626759985/CoverFlazw/main/CHANGELOG.md";
 
     @Override
     protected void attachBaseContext(Context newBase) {
@@ -62,6 +69,7 @@ public class AboutActivity extends Activity {
         TextView feedback = findViewById(R.id.about_feedback);
         View close = findViewById(R.id.about_close);
         updateButton = findViewById(R.id.btn_check_update);
+        changelogButton = findViewById(R.id.btn_about_changelog);
 
         appName.setText(R.string.app_name);
         // 版本号用常量，本项目构建流程不生成 BuildConfig
@@ -73,6 +81,7 @@ public class AboutActivity extends Activity {
         feedback.setOnClickListener(handler);
         close.setOnClickListener(handler);
         updateButton.setOnClickListener(handler);
+        changelogButton.setOnClickListener(handler);
     }
 
     /** 关于界面的点击处理：点邮箱唤起邮件客户端，点关闭返回。 */
@@ -89,10 +98,97 @@ public class AboutActivity extends Activity {
                 }
             } else if (id == R.id.btn_check_update) {
                 checkForUpdates();
+            } else if (id == R.id.btn_about_changelog) {
+                showChangelog();
             } else {
                 finish();
             }
         }
+    }
+
+    /** 从 GitHub 读取最新更新日志，只在内存中展示，不写入本地文件。 */
+    private void showChangelog() {
+        if (changelogLoading) return;
+        changelogLoading = true;
+        if (changelogButton != null) changelogButton.setEnabled(false);
+        Toast.makeText(this, R.string.about_changelog_loading, Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String text = null;
+                String error = null;
+                HttpURLConnection connection = null;
+                InputStream input = null;
+                try {
+                    connection = (HttpURLConnection) new URL(CHANGELOG_URL).openConnection();
+                    connection.setConnectTimeout(15000);
+                    connection.setReadTimeout(30000);
+                    connection.setInstanceFollowRedirects(true);
+                    connection.setRequestProperty("User-Agent", "CoverFlazw-Changelog");
+                    int status = connection.getResponseCode();
+                    input = status >= 200 && status < 300
+                            ? connection.getInputStream() : connection.getErrorStream();
+                    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                    byte[] chunk = new byte[8192];
+                    int read;
+                    while (input != null && (read = input.read(chunk)) > 0) {
+                        buffer.write(chunk, 0, read);
+                    }
+                    String body = new String(buffer.toByteArray(), "UTF-8").trim();
+                    if (status < 200 || status >= 300) {
+                        error = "HTTP " + status;
+                    } else if (body.length() == 0) {
+                        error = "文件为空";
+                    } else {
+                        text = body;
+                    }
+                } catch (Exception e) {
+                    error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                } finally {
+                    if (input != null) try { input.close(); } catch (Exception ignored) {}
+                    if (connection != null) connection.disconnect();
+                }
+                final String content = text;
+                final String failure = error;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        changelogLoading = false;
+                        if (changelogButton != null) changelogButton.setEnabled(true);
+                        if (isFinishing() || isDestroyed()) return;
+                        if (failure != null) {
+                            Toast.makeText(AboutActivity.this,
+                                    getString(R.string.about_changelog_failed, failure),
+                                    Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        showChangelogDialog(content);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void showChangelogDialog(String text) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(24, 16, 24, 8);
+        TextView content = new TextView(this);
+        content.setText(text);
+        content.setTextSize(13f);
+        content.setTextColor(getColor(R.color.md3_text_primary));
+        content.setTextIsSelectable(true);
+        content.setLineSpacing(3f, 1f);
+        box.addView(content, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(box);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.about_changelog)
+                .setView(scroll)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     private void checkForUpdates() {
