@@ -7408,7 +7408,7 @@ public class MainActivity extends BaseActivity implements
         stopCommentMoreBounce();
         final float[] last = {-1f};
         ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
-        animator.setDuration(440L);
+        animator.setDuration(320L);
         animator.setRepeatCount(ValueAnimator.INFINITE);
         animator.setRepeatMode(ValueAnimator.RESTART);
         animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
@@ -7418,7 +7418,8 @@ public class MainActivity extends BaseActivity implements
                 float phase = animation.getAnimatedFraction();
                 commentLoadingButton.setTranslationY(
                         -(float) Math.sin(phase * Math.PI) * dp(7));
-                if (last[0] >= 0f && last[0] < 0.5f && phase >= 0.5f) {
+                // 动画在 phase=1 时回到最低点，振动与落点对齐。
+                if (last[0] >= 0f && last[0] < 0.98f && phase >= 0.98f) {
                     VibrationFeedback.bounce(commentLoadingButton);
                 }
                 last[0] = phase;
@@ -7779,7 +7780,7 @@ public class MainActivity extends BaseActivity implements
                 requestQQFavCount(song.songid));
     }
 
-    /** 搜索 QQ 音乐，取第一条结果的 songmid 与数字 songid；失败返回 null。 */
+    /** 搜索 QQ 音乐，取最匹配的 songmid 与数字 songid；失败返回 null。 */
     private static QQSongInfo searchQQSong(Track track) {
         try {
             String title = track.title == null ? "" : track.title.trim();
@@ -7791,38 +7792,61 @@ public class MainActivity extends BaseActivity implements
             if (keyword.length() == 0) {
                 return null;
             }
-            String url = "https://c.y.qq.com/soso/fcgi-bin/client_search_cp?p=1&n=1&w="
-                    + URLEncoder.encode(keyword, "UTF-8") + "&format=json";
+            String url = "https://c.y.qq.com/soso/fcgi-bin/search_for_qq_cp"
+                    + "?format=json&p=1&n=10&cr=1&new_json=1&platform=yqq.json&w="
+                    + URLEncoder.encode(keyword, "UTF-8");
             JSONObject root = qqJson(qqHttpGet(url));
-            if (root == null) {
-                return null;
-            }
+            if (root == null) return null;
             JSONObject data = root.optJSONObject("data");
             JSONObject song = data == null ? null : data.optJSONObject("song");
             JSONArray list = song == null ? null : song.optJSONArray("list");
-            if (list == null || list.length() == 0) {
-                return null;
-            }
-            JSONObject first = list.optJSONObject(0);
-            if (first == null) {
-                return null;
-            }
-            String songmid = first.optString("songmid", "").trim();
-            String songid = first.optString("songid", "").trim();
-            if (songid.length() == 0) {
-                long id = first.optLong("songid", 0L);
-                if (id > 0L) {
-                    songid = String.valueOf(id);
+            if (list == null || list.length() == 0) return null;
+            JSONObject best = null;
+            int bestScore = -1;
+            String wantedTitle = normalizeMatch(title);
+            String wantedArtist = normalizeMatch(artist);
+            for (int i = 0; i < list.length(); i++) {
+                JSONObject item = list.optJSONObject(i);
+                if (item == null) continue;
+                String itemTitle = normalizeMatch(item.optString("songname",
+                        item.optString("name", item.optString("title", ""))));
+                String itemArtist = normalizeMatch(qqSingerNames(item.optJSONArray("singer")));
+                int score = 0;
+                if (wantedTitle.length() > 0 && itemTitle.equals(wantedTitle)) score += 4;
+                else if (wantedTitle.length() > 0 && itemTitle.contains(wantedTitle)) score += 2;
+                if (wantedArtist.length() > 0 && itemArtist.contains(wantedArtist)) score += 3;
+                if (item.optBoolean("isonly", false)) score += 1;
+                if (score > bestScore) {
+                    bestScore = score;
+                    best = item;
                 }
             }
-            if (songmid.length() == 0 && songid.length() == 0) {
-                return null;
+            if (best == null) return null;
+            String songmid = best.optString("songmid", best.optString("mid", "")).trim();
+            String songid = best.optString("songid", "").trim();
+            if (songid.length() == 0) {
+                long id = best.optLong("songid", best.optLong("id", 0L));
+                if (id > 0L) songid = String.valueOf(id);
             }
+            if (songmid.length() == 0 && songid.length() == 0) return null;
             return new QQSongInfo(songmid, songid);
         } catch (Exception e) {
             Log.d(TAG, "QQ 音乐搜索失败", e);
             return null;
         }
+    }
+
+    private static String qqSingerNames(JSONArray singers) {
+        if (singers == null) return "";
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < singers.length(); i++) {
+            JSONObject singer = singers.optJSONObject(i);
+            String name = singer == null ? "" : singer.optString("name", "");
+            if (name.length() == 0) continue;
+            if (builder.length() > 0) builder.append('/');
+            builder.append(name);
+        }
+        return builder.toString();
     }
 
     /** 歌曲收藏量：优先网易云红心数，取不到再用 QQ 音乐收藏数。 */

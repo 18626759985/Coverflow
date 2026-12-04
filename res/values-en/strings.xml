@@ -9,6 +9,13 @@
     <string name="about_new_version">Version %1$s is available. Opening download page.</string>
     <string name="about_check_update_failed">Update check failed: %1$s</string>
     <string name="about_changelog">Changelog</string>
+    <string name="about_tutorial">Tutorial</string>
+    <string name="about_tutorial_text">1. Long-press the song title to open full-screen lyrics; swipe the title left or right to change songs.
+2. Long-press the play button to view comments.
+3. Long-press the cover to open settings.
+4. Enable advanced lyric effects for an Apple Music-like experience.
+5. Use About to check for updates. If a new version exists, it opens UC Drive; enable desktop mode and change drive to fast to download in a browser.
+6. LX playlists must be obtained through LX Music.</string>
     <string name="about_changelog_loading">Downloading changelog from GitHub…</string>
     <string name="about_changelog_failed">Changelog download failed: %1$s</string>
     <string name="about_developer">Developed by vvzan@qq.com</string>

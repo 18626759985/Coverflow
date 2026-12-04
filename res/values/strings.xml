@@ -286,6 +286,13 @@
     <string name="about_new_version">发现新版本 %1$s，正在打开下载页</string>
     <string name="about_check_update_failed">检测更新失败：%1$s</string>
     <string name="about_changelog">更新日志</string>
+    <string name="about_tutorial">使用教程</string>
+    <string name="about_tutorial_text">1.长按歌名可调出全屏歌词界面，左右滑动歌名可切歌
+2.长按播放键可查看评论
+3.长按封面可调出设置菜单
+4.打开歌词高级动效会有类似AppleMusic的效果
+5.打开关于页可检测更新，不是最新版会跳转UC网盘，打开电脑模式把drive改为fast可在浏览器下载
+6.LX歌单需通过LXmusic获取</string>
     <string name="about_changelog_loading">正在从 GitHub 下载更新日志…</string>
     <string name="about_changelog_failed">更新日志下载失败：%1$s</string>
     <string name="settings_auto_check_update">打开软件时自动检测更新</string>

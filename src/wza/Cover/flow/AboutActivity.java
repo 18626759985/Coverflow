@@ -30,7 +30,7 @@ import java.util.Locale;
  */
 public class AboutActivity extends Activity {
 
-    public static final String APP_VERSION = "4.4.53";
+    public static final String APP_VERSION = "4.4.54";
     private static final String SHARE_ID = "a95925287eba4";
     private static final String SHARE_URL = "https://drive.uc.cn/s/a95925287eba4?public=1";
     private static final String TOKEN_URL =
@@ -45,6 +45,7 @@ public class AboutActivity extends Activity {
     private boolean changelogLoading;
     private Button updateButton;
     private Button changelogButton;
+    private Button tutorialButton;
     private static final String CHANGELOG_URL =
             "https://raw.githubusercontent.com/18626759985/CoverFlazw/main/CHANGELOG.md";
 
@@ -70,6 +71,7 @@ public class AboutActivity extends Activity {
         View close = findViewById(R.id.about_close);
         updateButton = findViewById(R.id.btn_check_update);
         changelogButton = findViewById(R.id.btn_about_changelog);
+        tutorialButton = findViewById(R.id.btn_about_tutorial);
 
         appName.setText(R.string.app_name);
         // 版本号用常量，本项目构建流程不生成 BuildConfig
@@ -82,6 +84,7 @@ public class AboutActivity extends Activity {
         close.setOnClickListener(handler);
         updateButton.setOnClickListener(handler);
         changelogButton.setOnClickListener(handler);
+        tutorialButton.setOnClickListener(handler);
     }
 
     /** 关于界面的点击处理：点邮箱唤起邮件客户端，点关闭返回。 */
@@ -100,6 +103,8 @@ public class AboutActivity extends Activity {
                 checkForUpdates();
             } else if (id == R.id.btn_about_changelog) {
                 showChangelog();
+            } else if (id == R.id.btn_about_tutorial) {
+                showTextDialog(R.string.about_tutorial, getString(R.string.about_tutorial_text));
             } else {
                 finish();
             }
@@ -170,22 +175,26 @@ public class AboutActivity extends Activity {
     }
 
     private void showChangelogDialog(String text) {
+        showTextDialog(R.string.about_changelog, text);
+    }
+
+    private void showTextDialog(int titleRes, String text) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(24, 16, 24, 8);
         TextView content = new TextView(this);
         content.setText(text);
-        content.setTextSize(13f);
+        content.setTextSize(14f);
         content.setTextColor(getColor(R.color.md3_text_primary));
         content.setTextIsSelectable(true);
-        content.setLineSpacing(3f, 1f);
+        content.setLineSpacing(5f, 1f);
         box.addView(content, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         ScrollView scroll = new ScrollView(this);
         scroll.addView(box);
         new AlertDialog.Builder(this)
-                .setTitle(R.string.about_changelog)
+                .setTitle(titleRes)
                 .setView(scroll)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
